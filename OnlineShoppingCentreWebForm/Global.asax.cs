@@ -8,7 +8,7 @@ using System.Web.Optimization;
 using System.Web.Routing;
 using System.Web.Security;
 using System.Web.SessionState;
-//using OnlineShoppingCentreWebForm.Migrations;
+using OnlineShoppingCentreWebForm.Migrations;
 
 namespace OnlineShoppingCentreWebForm
 {
@@ -16,11 +16,11 @@ namespace OnlineShoppingCentreWebForm
     {
         void Application_Start(object sender, EventArgs e)
         {
-            //Database.SetInitializer(
-            //new MigrateDatabaseToLatestVersion<
-            //    ApplicationDbContext,
-            //    Configuration>()
-            //);
+            Database.SetInitializer(
+            new MigrateDatabaseToLatestVersion<
+                ApplicationDbContext,
+                Configuration>()
+            );
             // Code that runs on application startup
             RouteConfig.RegisterRoutes(RouteTable.Routes);
             BundleConfig.RegisterBundles(BundleTable.Bundles);

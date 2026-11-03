@@ -43,19 +43,19 @@ namespace OnlineShoppingCentreWebForm.Data
 
             // ASP.NET Identity table names
             modelBuilder.Entity<ApplicationUser>()
-                .ToTable("AppUsers");
+                .ToTable("Users");
 
             modelBuilder.Entity<IdentityRole>()
-                .ToTable("AppRoles");
+                .ToTable("Roles");
 
             modelBuilder.Entity<IdentityUserRole>()
-                .ToTable("AppUserRoles");
+                .ToTable("UserRoles");
 
             modelBuilder.Entity<IdentityUserClaim>()
-                .ToTable("AppUserClaims");
+                .ToTable("UserClaims");
 
             modelBuilder.Entity<IdentityUserLogin>()
-                .ToTable("AppUserLogins");
+                .ToTable("UserLogins");
 
             modelBuilder.Entity<Cart>()
                 .HasRequired(c => c.User)
