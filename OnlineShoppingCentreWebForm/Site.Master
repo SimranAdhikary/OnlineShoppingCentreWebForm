@@ -1,83 +1,363 @@
-﻿<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="OnlineShoppingCentreWebForm.SiteMaster" %>
+﻿
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="OnlineShoppingCentreWebForm.SiteMaster" %>
 
 <!DOCTYPE html>
-
 <html lang="en">
 <head runat="server">
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title><%: Page.Title %> - My ASP.NET Application</title>
+
+    <title><%: Page.Title %> - OnlineShoppingCentre</title>
 
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/bundles/modernizr") %>
     </asp:PlaceHolder>
-    <webopt:bundlereference runat="server" path="~/Content/css" />
-    <link href="~/favicon.ico" rel="shortcut icon" type="image/x-icon" />
 
+    <%-- Bootstrap and application styles --%>
+    <webopt:bundlereference runat="server" path="~/Content/css" />
+
+    <%-- Your custom CSS file --%>
+    <link href="<%: ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
+
+    <link href="<%: ResolveUrl("~/favicon.ico") %>"
+          rel="shortcut icon"
+          type="image/x-icon" />
 </head>
-<body>
-    <form runat="server">
+
+<body class="d-flex flex-column min-vh-100">
+
+    <form runat="server" class="d-flex flex-column flex-grow-1">
+
         <asp:ScriptManager runat="server">
             <Scripts>
-                <%--To learn more about bundling scripts in ScriptManager see https://go.microsoft.com/fwlink/?LinkID=301884 --%>
-                <%--Framework Scripts--%>
                 <asp:ScriptReference Name="MsAjaxBundle" />
                 <asp:ScriptReference Name="jquery" />
-                <asp:ScriptReference Name="WebForms.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebForms.js" />
-                <asp:ScriptReference Name="WebUIValidation.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebUIValidation.js" />
-                <asp:ScriptReference Name="MenuStandards.js" Assembly="System.Web" Path="~/Scripts/WebForms/MenuStandards.js" />
-                <asp:ScriptReference Name="GridView.js" Assembly="System.Web" Path="~/Scripts/WebForms/GridView.js" />
-                <asp:ScriptReference Name="DetailsView.js" Assembly="System.Web" Path="~/Scripts/WebForms/DetailsView.js" />
-                <asp:ScriptReference Name="TreeView.js" Assembly="System.Web" Path="~/Scripts/WebForms/TreeView.js" />
-                <asp:ScriptReference Name="WebParts.js" Assembly="System.Web" Path="~/Scripts/WebForms/WebParts.js" />
-                <asp:ScriptReference Name="Focus.js" Assembly="System.Web" Path="~/Scripts/WebForms/Focus.js" />
+
+                <asp:ScriptReference Name="WebForms.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/WebForms.js" />
+
+                <asp:ScriptReference Name="WebUIValidation.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/WebUIValidation.js" />
+
+                <asp:ScriptReference Name="MenuStandards.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/MenuStandards.js" />
+
+                <asp:ScriptReference Name="GridView.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/GridView.js" />
+
+                <asp:ScriptReference Name="DetailsView.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/DetailsView.js" />
+
+                <asp:ScriptReference Name="TreeView.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/TreeView.js" />
+
+                <asp:ScriptReference Name="WebParts.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/WebParts.js" />
+
+                <asp:ScriptReference Name="Focus.js"
+                    Assembly="System.Web"
+                    Path="~/Scripts/WebForms/Focus.js" />
+
                 <asp:ScriptReference Name="WebFormsBundle" />
-                <%--Site Scripts--%>
             </Scripts>
         </asp:ScriptManager>
 
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark bg-dark">
+        <%-- Navigation bar --%>
+        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar shadow-sm">
             <div class="container">
-                <a class="navbar-brand" runat="server" href="~/">Application name</a>
-                <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
-                    aria-expanded="false" aria-label="Toggle navigation">
+
+                <%-- Brand --%>
+                <a class="navbar-brand fw-bold fs-4"
+                   href="<%: ResolveUrl("~/Default.aspx") %>">
+
+                    <svg xmlns="http://www.w3.org/2000/svg"
+                         width="24"
+                         height="24"
+                         fill="currentColor"
+                         viewBox="0 0 16 16"
+                         class="me-1">
+
+                        <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0M1.5 8.5A.5.5 0 0 1 2 9v6h1v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5h6V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5M4 15h3v-5H4zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1zm2 0h-1v3h2v-3z"/>
+                    </svg>
+
+                    Shopping Centre
+                </a>
+
+                <%-- Mobile navigation toggle --%>
+                <button class="navbar-toggler"
+                        type="button"
+                        data-bs-toggle="collapse"
+                        data-bs-target="#navbarNav"
+                        aria-controls="navbarNav"
+                        aria-expanded="false"
+                        aria-label="Toggle navigation">
+
                     <span class="navbar-toggler-icon"></span>
                 </button>
-                <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
-                    <ul class="navbar-nav flex-grow-1">
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/About">About</a></li>
-                        <li class="nav-item"><a class="nav-link" runat="server" href="~/Contact">Contact</a></li>
-                    </ul>
-                    <asp:LoginView runat="server" ViewStateMode="Disabled">
-                        <AnonymousTemplate>
-                            <ul class="navbar-nav navbar-right">
-                                <li><a runat="server" class="nav-link" href="~/Account/Register">Register</a></li>
-                                <li><a runat="server" class="nav-link" href="~/Account/Login">Log in</a></li>
-                            </ul>
-                        </AnonymousTemplate>
-                        <LoggedInTemplate>
-                            <ul class="navbar-nav navbar-right">
-                                <li><a runat="server" class="nav-link" href="~/Account/Manage" title="Manage your account">Hello, <%: Context.User.Identity.GetUserName()  %> !</a></li>
-                                <li>
-                                    <asp:LoginStatus runat="server" CssClass="nav-link" LogoutAction="Redirect" LogoutText="Log off" LogoutPageUrl="~/" OnLoggingOut="Unnamed_LoggingOut" />
+
+                <div class="collapse navbar-collapse" id="navbarNav">
+
+                    <%-- Left navigation --%>
+                    <ul class="navbar-nav me-auto">
+
+                        <asp:LoginView runat="server">
+
+                            <%-- Guest navigation --%>
+                            <AnonymousTemplate>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Default.aspx") %>">
+                                        Home
+                                    </a>
                                 </li>
-                            </ul>
-                        </LoggedInTemplate>
-                    </asp:LoginView>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/About.aspx") %>">
+                                        About Us
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Contact.aspx") %>">
+                                        Contact Us
+                                    </a>
+                                </li>
+                            </AnonymousTemplate>
+
+                            <%-- Default authenticated customer navigation --%>
+                            <LoggedInTemplate>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Default.aspx") %>">
+                                        Home
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/About.aspx") %>">
+                                        About Us
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Contact.aspx") %>">
+                                        Contact Us
+                                    </a>
+                                </li>
+                            </LoggedInTemplate>
+
+                            <%-- Admin navigation --%>
+                            <RoleGroups>
+                                <asp:RoleGroup Roles="Admin">
+                                    <ContentTemplate>
+                                        <li class="nav-item">
+                                            <a class="nav-link"
+                                               href="<%: ResolveUrl("~/Admin/Dashboard.aspx") %>">
+                                                Dashboard
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link"
+                                               href="<%: ResolveUrl("~/Admin/Categories.aspx") %>">
+                                                Categories
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link"
+                                               href="<%: ResolveUrl("~/Admin/Products.aspx") %>">
+                                                Products
+                                            </a>
+                                        </li>
+
+                                        <li class="nav-item">
+                                            <a class="nav-link"
+                                               href="<%: ResolveUrl("~/Admin/Orders.aspx") %>">
+                                                Orders
+                                            </a>
+                                        </li>
+                                    </ContentTemplate>
+                                </asp:RoleGroup>
+                            </RoleGroups>
+
+                        </asp:LoginView>
+
+                    </ul>
+
+                    <%-- Right navigation --%>
+                    <ul class="navbar-nav align-items-lg-center">
+
+                        <asp:LoginView runat="server">
+
+                            <%-- Guest actions --%>
+                            <AnonymousTemplate>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Account/Login.aspx") %>">
+                                        Login
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="btn btn-outline-light btn-sm ms-lg-2"
+                                       href="<%: ResolveUrl("~/Account/Register.aspx") %>">
+                                        Register
+                                    </a>
+                                </li>
+                            </AnonymousTemplate>
+
+                            <%-- Customer actions --%>
+                            <LoggedInTemplate>
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Cart.aspx") %>">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             width="18"
+                                             height="18"
+                                             fill="currentColor"
+                                             viewBox="0 0 16 16"
+                                             class="mb-1">
+
+                                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z"/>
+                                        </svg>
+
+                                        Cart
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Orders.aspx") %>">
+                                        My Orders
+                                    </a>
+                                </li>
+
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle"
+                                       href="#"
+                                       role="button"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false">
+
+                                        <svg xmlns="http://www.w3.org/2000/svg"
+                                             width="18"
+                                             height="18"
+                                             fill="currentColor"
+                                             viewBox="0 0 16 16"
+                                             class="mb-1 me-1">
+
+                                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                                        </svg>
+
+                                        <%: CurrentUserDisplayName %>
+                                    </a>
+
+                                    <ul class="dropdown-menu dropdown-menu-end">
+                                        <li>
+                                            <a class="dropdown-item"
+                                               href="<%: ResolveUrl("~/Account/Manage.aspx") %>">
+                                                My Profile
+                                            </a>
+                                        </li>
+
+                                        <li><hr class="dropdown-divider" /></li>
+
+                                        <li>
+                                            <asp:LinkButton
+                                                ID="CustomerLogout"
+                                                runat="server"
+                                                CssClass="dropdown-item"
+                                                CausesValidation="false"
+                                                OnClick="Logout_Click">
+                                                Logout
+                                            </asp:LinkButton>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </LoggedInTemplate>
+
+                            <%-- Admin account dropdown --%>
+                            <RoleGroups>
+                                <asp:RoleGroup Roles="Admin">
+                                    <ContentTemplate>
+                                        <li class="nav-item dropdown">
+                                            <a class="nav-link dropdown-toggle"
+                                               href="#"
+                                               role="button"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
+
+                                                <%: CurrentUserDisplayName %>
+                                            </a>
+
+                                            <ul class="dropdown-menu dropdown-menu-end">
+                                                <li>
+                                                    <asp:LinkButton
+                                                        ID="AdminLogout"
+                                                        runat="server"
+                                                        CssClass="dropdown-item"
+                                                        CausesValidation="false"
+                                                        OnClick="Logout_Click">
+                                                        Logout
+                                                    </asp:LinkButton>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    </ContentTemplate>
+                                </asp:RoleGroup>
+                            </RoleGroups>
+
+                        </asp:LoginView>
+
+                    </ul>
                 </div>
             </div>
         </nav>
-        <div class="container body-content">
+
+        <%-- Main page content --%>
+        <main class="container flex-grow-1 py-4">
+
             <asp:ContentPlaceHolder ID="MainContent" runat="server">
             </asp:ContentPlaceHolder>
-            <hr />
-            <footer>
-                <p>&copy; <%: DateTime.Now.Year %> - My ASP.NET Application</p>
-            </footer>
-        </div>
+
+        </main>
+
+        <%-- Footer --%>
+        <footer class="custom-footer text-light py-4 mt-auto">
+            <div class="container">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <span class="fw-bold text-light">
+                            OnlineShoppingCentre
+                        </span>
+
+                        <span class="ms-2">
+                            &copy; <%: DateTime.Now.Year %> All rights reserved.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+
     </form>
+
+    <%-- Bootstrap JavaScript --%>
     <asp:PlaceHolder runat="server">
         <%: Scripts.Render("~/Scripts/bootstrap.js") %>
-    </asp:PlaceHolder></body>
+    </asp:PlaceHolder>
+
+</body>
 </html>

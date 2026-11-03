@@ -7,6 +7,7 @@ using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin;
 using Microsoft.Owin.Security;
 using OnlineShoppingCentreWebForm.Models;
+using OnlineShoppingCentreWebForm.Data;
 
 namespace OnlineShoppingCentreWebForm
 {
