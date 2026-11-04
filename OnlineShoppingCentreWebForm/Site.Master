@@ -156,7 +156,7 @@
                                     <ContentTemplate>
                                         <li class="nav-item">
                                             <a class="nav-link"
-                                                href="<%: ResolveUrl("~/Admin/Dashboard.aspx") %>">Dashboard
+                                                href="<%: ResolveUrl("~/Admin") %>">Dashboard
                                             </a>
                                         </li>
 

@@ -1,0 +1,165 @@
+﻿
+<%@ Master Language="C#" AutoEventWireup="true"
+    CodeBehind="Admin.Master.cs"
+    Inherits="OnlineShoppingCentreWebForm.Admin.AdminMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title><%: Page.Title %> - OnlineShoppingCentre Admin</title>
+
+    <link href="<%: ResolveUrl("~/Content/bootstrap.min.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/Content/Admin.css") %>" rel="stylesheet" />
+</head>
+
+<body class="admin-body">
+
+<form id="adminForm" runat="server">
+
+    <div class="admin-layout">
+
+        <!-- Mobile sidebar overlay -->
+        <div class="sidebar-overlay" id="sidebarOverlay"
+             onclick="closeAdminSidebar()"></div>
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar" id="adminSidebar">
+
+            <div class="admin-brand">
+                <a href="<%: ResolveUrl("~/Admin/") %>">
+                    <span class="admin-brand-icon">S</span>
+                    <span>
+                        <strong>Shopping Centre</strong>
+                        <small>ADMIN PORTAL</small>
+                    </span>
+                </a>
+            </div>
+
+            <div class="sidebar-section-label">MAIN MENU</div>
+
+            <nav class="admin-navigation">
+
+                <a href="<%: ResolveUrl("~/Admin/") %>"
+                   class="admin-nav-link active">
+                    <span class="nav-icon">▦</span>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="<%: ResolveUrl("~/Admin/Orders.aspx") %>"
+                   class="admin-nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span>Sales & Orders</span>
+                </a>
+
+                <a href="<%: ResolveUrl("~/Admin/Products.aspx") %>"
+                   class="admin-nav-link">
+                    <span class="nav-icon">□</span>
+                    <span>Products</span>
+                </a>
+
+                <a href="<%: ResolveUrl("~/Admin/Categories.aspx") %>"
+                   class="admin-nav-link">
+                    <span class="nav-icon">◇</span>
+                    <span>Categories</span>
+                </a>
+
+                <a href="<%: ResolveUrl("~/Admin/Customers.aspx") %>"
+                   class="admin-nav-link">
+                    <span class="nav-icon">♙</span>
+                    <span>Customers</span>
+                </a>
+
+                <a href="<%: ResolveUrl("~/Admin/Analytics.aspx") %>"
+                   class="admin-nav-link">
+                    <span class="nav-icon">⌁</span>
+                    <span>Analytics</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="sidebar-admin-info">
+                    <div class="admin-avatar">A</div>
+                    <div class="admin-info-text">
+                        <strong>Administrator</strong>
+                        <small><%: Context.User.Identity.Name %></small>
+                    </div>
+                </div>
+
+                <asp:LinkButton ID="LogoutButton"
+                    runat="server"
+                    CssClass="sidebar-logout"
+                    CausesValidation="false"
+                    OnClick="LogoutButton_Click">
+                    Sign out
+                </asp:LinkButton>
+            </div>
+
+        </aside>
+
+        <!-- Main area -->
+        <div class="admin-main">
+
+            <!-- Top header -->
+            <header class="admin-topbar">
+
+                <button type="button"
+                    class="sidebar-toggle"
+                    onclick="toggleAdminSidebar()"
+                    aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+                <div class="admin-search">
+                    <span>⌕</span>
+                    <input type="search"
+                           placeholder="Search..." />
+                </div>
+
+                <div class="topbar-right">
+                    <button type="button"
+                        class="notification-button"
+                        aria-label="Notifications">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="topbar-avatar">A</div>
+                </div>
+
+            </header>
+
+            <!-- Page content -->
+            <main class="admin-content">
+                <asp:ContentPlaceHolder
+                    ID="AdminContent"
+                    runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+
+        </div>
+
+    </div>
+
+</form>
+
+<script src="<%: ResolveUrl("~/Scripts/bootstrap.bundle.min.js") %>"></script>
+
+<script>
+function toggleAdminSidebar() {
+    document.getElementById("adminSidebar").classList.toggle("show");
+    document.getElementById("sidebarOverlay").classList.toggle("show");
+}
+
+function closeAdminSidebar() {
+    document.getElementById("adminSidebar").classList.remove("show");
+    document.getElementById("sidebarOverlay").classList.remove("show");
+}
+</script>
+
+</body>
+</html>
