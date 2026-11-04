@@ -7,11 +7,13 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace OnlineShoppingCentreWebForm {
-    
-    
-    public partial class SiteMaster {
-        
+namespace OnlineShoppingCentreWebForm
+{
+
+
+    public partial class SiteMaster
+    {
+
         /// <summary>
         /// MainContent control.
         /// </summary>

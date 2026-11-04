@@ -3,6 +3,158 @@
 
 <asp:Content runat="server" ID="BodyContent" ContentPlaceHolderID="MainContent">
 
+    <style>
+        /* Registration page */
+        .register-page {
+            min-height: calc(100vh - 60px);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+            background: #f4f7ff;
+        }
+
+        .register-container {
+            width: 100%;
+            max-width: 750px;
+        }
+
+        /* Header */
+        .register-header {
+            margin-bottom: 30px;
+        }
+
+        .register-icon {
+            width: 56px;
+            height: 56px;
+            margin-bottom: 15px;
+            color: #0d6efd;
+        }
+
+        .register-title {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: #172554;
+        }
+
+        .register-subtitle {
+            font-size: 1.1rem;
+            color: #64748b;
+        }
+
+        /* Registration card */
+        .auth-card {
+            width: 100%;
+            border: none;
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 12px 35px rgba(15, 23, 42, 0.12);
+        }
+
+        .auth-card .card-body {
+            padding: 40px;
+        }
+
+        /* Name fields */
+        .register-name-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+
+        /* Form fields */
+        .register-field {
+            margin-bottom: 22px;
+        }
+
+        .register-field .form-label {
+            display: block;
+            margin-bottom: 9px;
+            font-size: 1rem;
+            color: #172554;
+        }
+
+        .register-field .form-control {
+            min-height: 52px;
+            padding: 12px 16px;
+            font-size: 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 9px;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .register-field .form-control:focus {
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 4px rgba(13, 110, 253, 0.12);
+        }
+
+        /* Validation messages */
+        .register-field .text-danger {
+            display: block;
+            margin-top: 6px;
+        }
+
+        .auth-card .text-danger {
+            margin-bottom: 12px;
+        }
+
+        /* Submit button */
+        .register-submit {
+            min-height: 54px;
+            margin-top: 5px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 9px;
+            background: #0d6efd;
+            border-color: #0d6efd;
+            transition: background 0.2s, transform 0.2s;
+        }
+
+        .register-submit:hover {
+            background: #0b5ed7;
+            border-color: #0b5ed7;
+            transform: translateY(-1px);
+        }
+
+        /* Divider and sign-in link */
+        .register-divider {
+            margin: 28px 0 22px;
+            border-color: #e2e8f0;
+        }
+
+        .register-login-text {
+            margin-bottom: 0;
+            font-size: 1rem;
+            color: #475569;
+        }
+
+        .register-login-text a {
+            color: #0d6efd;
+        }
+
+        /* Responsive layout */
+        @media (max-width: 600px) {
+            .register-page {
+                padding: 30px 15px;
+                align-items: flex-start;
+            }
+
+            .auth-card .card-body {
+                padding: 24px 20px;
+            }
+
+            .register-name-row {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+
+            .register-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+
     <div class="register-page">
         <div class="register-container">
 

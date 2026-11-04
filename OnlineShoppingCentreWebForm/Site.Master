@@ -120,8 +120,8 @@
 
                                 <li class="nav-item">
                                     <a class="nav-link"
-                                       href="<%: ResolveUrl("~/About.aspx") %>">
-                                        About Us
+                                       href="<%: ResolveUrl("~/Products.aspx") %>">
+                                        Products
                                     </a>
                                 </li>
 
@@ -139,6 +139,20 @@
                                     <a class="nav-link"
                                        href="<%: ResolveUrl("~/Default.aspx") %>">
                                         Home
+                                    </a>
+                                </li>
+
+                                <li class="nav-item">
+                                       <a class="nav-link"
+                                           href="<%: ResolveUrl("~/Category.aspx") %>">
+                                              Categories
+                                      </a>
+                                  </li>
+
+                                <li class="nav-item">
+                                    <a class="nav-link"
+                                       href="<%: ResolveUrl("~/Products.aspx") %>">
+                                        Products
                                     </a>
                                 </li>
 
@@ -247,10 +261,12 @@
 
                                 <li class="nav-item dropdown">
                                     <a class="nav-link dropdown-toggle"
-                                       href="#"
-                                       role="button"
-                                       data-bs-toggle="dropdown"
-                                       aria-expanded="false">
+                                       <a class="nav-link dropdown-toggle"
+                                               href="#"
+                                               id="customerDropdown"
+                                               role="button"
+                                               data-bs-toggle="dropdown"
+                                               aria-expanded="false">
 
                                         <svg xmlns="http://www.w3.org/2000/svg"
                                              width="18"
@@ -265,7 +281,9 @@
                                         <%: CurrentUserDisplayName %>
                                     </a>
 
-                                    <ul class="dropdown-menu dropdown-menu-end">
+                                    <ul class="dropdown-menu dropdown-menu-end"
+                                        aria-labelledby="customerDropdown">
+
                                         <li>
                                             <a class="dropdown-item"
                                                href="<%: ResolveUrl("~/Account/Manage.aspx") %>">
@@ -273,11 +291,12 @@
                                             </a>
                                         </li>
 
-                                        <li><hr class="dropdown-divider" /></li>
+                                        <li>
+                                            <hr class="dropdown-divider" />
+                                        </li>
 
                                         <li>
-                                            <asp:LinkButton
-                                                ID="CustomerLogout"
+                                            <asp:LinkButton ID="CustomerLogout"
                                                 runat="server"
                                                 CssClass="dropdown-item"
                                                 CausesValidation="false"
@@ -285,6 +304,7 @@
                                                 Logout
                                             </asp:LinkButton>
                                         </li>
+
                                     </ul>
                                 </li>
                             </LoggedInTemplate>
@@ -304,17 +324,30 @@
                                             </a>
 
                                             <ul class="dropdown-menu dropdown-menu-end">
-                                                <li>
-                                                    <asp:LinkButton
-                                                        ID="AdminLogout"
-                                                        runat="server"
-                                                        CssClass="dropdown-item"
-                                                        CausesValidation="false"
-                                                        OnClick="Logout_Click">
-                                                        Logout
-                                                    </asp:LinkButton>
-                                                </li>
-                                            </ul>
+
+                                            <li>
+                                                <a class="dropdown-item"
+                                                   href="<%: ResolveUrl("~/Account/Manage.aspx") %>">
+                                                    My Profile
+                                                </a>
+                                            </li>
+
+                                            <li>
+                                                <hr class="dropdown-divider" />
+                                            </li>
+
+                                            <li>
+                                                <asp:LinkButton
+                                                    ID="AdminLogout"
+                                                    runat="server"
+                                                    CssClass="dropdown-item"
+                                                    CausesValidation="false"
+                                                    OnClick="Logout_Click">
+                                                    Logout
+                                                </asp:LinkButton>
+                                            </li>
+
+                                        </ul>
                                         </li>
                                     </ContentTemplate>
                                 </asp:RoleGroup>
