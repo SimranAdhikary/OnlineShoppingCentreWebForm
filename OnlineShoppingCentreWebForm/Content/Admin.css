@@ -514,3 +514,14 @@
         min-height: 210px;
     }
 }
+
+
+/*
+    Categories
+*/
+
+/* Prevent hover effect on Categories table header */
+#gvCategories.table-hover > tbody > tr:first-child:hover > * {
+    color: #ffffff !important;
+    --bs-table-color-state: #ffffff !important;
+}

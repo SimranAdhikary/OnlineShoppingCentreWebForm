@@ -24,5 +24,25 @@ namespace OnlineShoppingCentreWebForm.Admin
 
             Context.ApplicationInstance.CompleteRequest();
         }
+
+        protected string GetActiveClass(string pageName)
+        {
+            string currentPage = System.IO.Path.GetFileName(
+                Request.Url.AbsolutePath
+            );
+
+            if (string.IsNullOrEmpty(currentPage))
+            {
+                currentPage = "Default.aspx";
+            }
+
+            return string.Equals(
+                currentPage,
+                pageName,
+                StringComparison.OrdinalIgnoreCase
+            )
+                ? "admin-nav-link active"
+                : "admin-nav-link";
+        }
     }
 }
