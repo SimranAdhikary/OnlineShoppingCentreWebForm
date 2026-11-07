@@ -72,10 +72,10 @@
                     <span>Categories</span>
                 </a>
 
-                <a href="<%: ResolveUrl("~/Admin/Customers.aspx") %>"
-                   class="<%= GetActiveClass("Customers") %>">
+                <a href="<%: ResolveUrl("~/Admin/Users.aspx") %>"
+                   class="<%= GetActiveClass("Users") %>">
                     <span class="nav-icon">♙</span>
-                    <span>Customers</span>
+                    <span>Users</span>
                 </a>
 
                 <a href="<%: ResolveUrl("~/Admin/Analytics.aspx") %>"
