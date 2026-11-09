@@ -13,5 +13,6 @@ namespace OnlineShoppingCentreWebForm.Models
         public bool IsFeatured { get; set; } = false;
 
         public virtual ICollection<Product> Products { get; set; } = new List<Product>();
+        public virtual ICollection<FileEntity> Files { get; set; } = new List<FileEntity>();
     }
 }

@@ -3,8 +3,10 @@ using OnlineShoppingCentreWebForm.Models;
 using OnlineShoppingCentreWebForm.Repositories.Interfaces;
 using System;
 using System.Data.Entity;
+using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
+using System.Web;
 using System.Web.UI;
 using System.Web.UI.WebControls;
 
@@ -13,6 +15,8 @@ namespace OnlineShoppingCentreWebForm.Admin
     public partial class Categories : Page
     {
         public IRepository<Category> CategoryRepository { get; set; }
+
+        public IFileRepository FileRepository { get; set; }
 
         public IUnitOfWork UnitOfWork { get; set; }
 
@@ -24,7 +28,7 @@ namespace OnlineShoppingCentreWebForm.Admin
             }
         }
 
-        // Fetch and display categories
+        // Display categories and their images
         private async Task BindCategoriesAsync()
         {
             var search = txtSearch.Text.Trim();
@@ -40,8 +44,62 @@ namespace OnlineShoppingCentreWebForm.Admin
                 .OrderBy(c => c.Name)
                 .ToListAsync();
 
-            gvCategories.DataSource = categories;
+            var categoryItems = new System.Collections.Generic.List<CategoryListItem>();
+
+            foreach (var category in categories)
+            {
+                var files = await FileRepository.GetFilesByOwnerAsync(
+                    "Category", category.Id);
+
+                var imageFile = files.FirstOrDefault(f =>
+                    IsImageFile(f.OriginalName));
+
+                categoryItems.Add(new CategoryListItem
+                {
+                    Id = category.Id,
+                    Name = category.Name,
+                    IsFeatured = category.IsFeatured,
+                    ImagePath = imageFile != null ? imageFile.Path : null
+                });
+            }
+
+            gvCategories.DataSource = categoryItems;
             gvCategories.DataBind();
+        }
+
+        // Check whether an uploaded file is an image
+        private bool IsImageFile(string fileName)
+        {
+            if (string.IsNullOrWhiteSpace(fileName))
+                return false;
+
+            string extension = Path.GetExtension(fileName).ToLowerInvariant();
+
+            return extension == ".jpg"
+                || extension == ".jpeg"
+                || extension == ".png"
+                || extension == ".gif"
+                || extension == ".webp"
+                || extension == ".bmp";
+        }
+
+        // Convert stored file path into a browser URL
+        protected string GetImageUrl(object imagePath)
+        {
+            string path = Convert.ToString(imagePath);
+
+            if (string.IsNullOrWhiteSpace(path))
+                return string.Empty;
+
+            path = path.Replace("\\", "/");
+
+            if (path.StartsWith("~/"))
+                return ResolveUrl(path);
+
+            if (!path.StartsWith("/"))
+                path = "/" + path;
+
+            return ResolveUrl("~" + path);
         }
 
         // Search categories
@@ -54,16 +112,20 @@ namespace OnlineShoppingCentreWebForm.Admin
         protected void btnCreateCategory_Click(object sender, EventArgs e)
         {
             hfCategoryId.Value = string.Empty;
+
             txtCategoryName.Text = string.Empty;
+            txtDescription.Text = string.Empty;
+            chkIsFeatured.Checked = false;
 
             lblModalError.Text = string.Empty;
+
             litModalTitle.Text = "Create Category";
             btnSaveCategory.Text = "Create Category";
 
             ShowModal();
         }
 
-        // Save new category or update existing category
+        // Create or update category
         protected async void btnSaveCategory_Click(object sender, EventArgs e)
         {
             if (!Page.IsValid)
@@ -72,7 +134,9 @@ namespace OnlineShoppingCentreWebForm.Admin
                 return;
             }
 
-            var categoryName = txtCategoryName.Text.Trim();
+            string categoryName = txtCategoryName.Text.Trim();
+            string description = txtDescription.Text.Trim();
+            bool isFeatured = chkIsFeatured.Checked;
 
             if (string.IsNullOrWhiteSpace(categoryName))
             {
@@ -81,7 +145,7 @@ namespace OnlineShoppingCentreWebForm.Admin
                 return;
             }
 
-            // Check whether the category already exists
+            // Check for duplicate category names
             var existingCategory = await CategoryRepository.GetAll()
                 .FirstOrDefaultAsync(c =>
                     c.Name.ToLower() == categoryName.ToLower());
@@ -96,45 +160,96 @@ namespace OnlineShoppingCentreWebForm.Admin
 
             if (string.IsNullOrEmpty(hfCategoryId.Value))
             {
-                // Create new category
-                var category = new Category
-                {
-                    Name = categoryName
-                };
-
-                await CategoryRepository.AddAsync(category);
-
-                await UnitOfWork.SaveChangesAsync();
-
-                lblMessage.Text = "Category created successfully.";
-                lblMessage.CssClass = "text-success d-block mb-3";
+                await CreateCategoryAsync(
+                    categoryName,
+                    description,
+                    isFeatured);
             }
             else
             {
-                // Update existing category
                 int categoryId = Convert.ToInt32(hfCategoryId.Value);
 
-                var category = await CategoryRepository.GetByIdAsync(categoryId);
-
-                if (category == null)
-                {
-                    lblModalError.Text = "Category not found.";
-                    ShowModal();
-                    return;
-                }
-
-                category.Name = categoryName;
-
-                // The entity is already tracked by EF6.
-                await UnitOfWork.SaveChangesAsync();
-
-                lblMessage.Text = "Category updated successfully.";
-                lblMessage.CssClass = "text-success d-block mb-3";
+                await UpdateCategoryAsync(
+                    categoryId,
+                    categoryName,
+                    description,
+                    isFeatured);
             }
 
             hfCategoryId.Value = string.Empty;
 
             await BindCategoriesAsync();
+        }
+
+        // Create a new category
+        private async Task CreateCategoryAsync(
+            string name,
+            string description,
+            bool isFeatured)
+        {
+            var category = new Category
+            {
+                Name = name,
+                Description = description,
+                IsFeatured = isFeatured
+            };
+
+            await CategoryRepository.AddAsync(category);
+
+            // Save first so the category gets its database ID
+            await UnitOfWork.SaveChangesAsync();
+
+            // Upload files after the category has been created
+            if (fuCategoryFiles.HasFiles)
+            {
+                await FileRepository.UploadFilesAsync(
+                    fuCategoryFiles.PostedFiles,
+                    "Category",
+                    category.Id);
+
+                await UnitOfWork.SaveChangesAsync();
+            }
+
+            lblMessage.Text = "Category created successfully.";
+            lblMessage.CssClass = "text-success d-block mb-3";
+        }
+
+        // Update an existing category
+        private async Task UpdateCategoryAsync(
+            int categoryId,
+            string name,
+            string description,
+            bool isFeatured)
+        {
+            var category = await CategoryRepository.GetByIdAsync(categoryId);
+
+            if (category == null)
+            {
+                lblModalError.Text = "Category not found.";
+                ShowModal();
+                return;
+            }
+
+            category.Name = name;
+            category.Description = description;
+            category.IsFeatured = isFeatured;
+
+            // Save the category changes
+            await UnitOfWork.SaveChangesAsync();
+
+            // Replace existing files only when new files are selected
+            if (fuCategoryFiles.HasFiles)
+            {
+                await FileRepository.ReplaceFilesAsync(
+                    fuCategoryFiles.PostedFiles,
+                    "Category",
+                    category.Id);
+
+                await UnitOfWork.SaveChangesAsync();
+            }
+
+            lblMessage.Text = "Category updated successfully.";
+            lblMessage.CssClass = "text-success d-block mb-3";
         }
 
         // Handle Edit and Delete actions
@@ -156,9 +271,13 @@ namespace OnlineShoppingCentreWebForm.Admin
                 }
 
                 hfCategoryId.Value = category.Id.ToString();
+
                 txtCategoryName.Text = category.Name;
+                txtDescription.Text = category.Description;
+                chkIsFeatured.Checked = category.IsFeatured;
 
                 lblModalError.Text = string.Empty;
+
                 litModalTitle.Text = "Edit Category";
                 btnSaveCategory.Text = "Update Category";
 
@@ -191,6 +310,12 @@ namespace OnlineShoppingCentreWebForm.Admin
                     return;
                 }
 
+                // Delete uploaded files and the category's upload folder
+                await FileRepository.DeleteFilesByOwnerAsync(
+                    "Category",
+                    categoryId,
+                    true);
+
                 CategoryRepository.Delete(category);
 
                 await UnitOfWork.SaveChangesAsync();
@@ -210,6 +335,18 @@ namespace OnlineShoppingCentreWebForm.Admin
                 "ShowCategoryModal",
                 "showCategoryModal();",
                 true);
+        }
+
+        // Data displayed in the GridView
+        public class CategoryListItem
+        {
+            public int Id { get; set; }
+
+            public string Name { get; set; }
+
+            public bool IsFeatured { get; set; }
+
+            public string ImagePath { get; set; }
         }
     }
 }

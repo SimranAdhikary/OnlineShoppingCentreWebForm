@@ -15,20 +15,16 @@
             </p>
         </div>
 
-        <!-- Header: Search and Create -->
+        <!-- Search and Create -->
         <div class="d-flex gap-2 mb-4">
 
-            <asp:TextBox
-                ID="txtSearch"
-                runat="server"
+            <asp:TextBox ID="txtSearch" runat="server"
                 CssClass="form-control"
                 placeholder="Search categories..."
                 AutoPostBack="true"
                 OnTextChanged="txtSearch_TextChanged" />
 
-            <asp:Button
-                ID="btnCreateCategory"
-                runat="server"
+            <asp:Button ID="btnCreateCategory" runat="server"
                 Text="+ Create Category"
                 CssClass="btn btn-primary text-nowrap"
                 OnClick="btnCreateCategory_Click"
@@ -37,23 +33,18 @@
         </div>
 
         <!-- Feedback Message -->
-        <asp:Label
-            ID="lblMessage"
-            runat="server"
+        <asp:Label ID="lblMessage" runat="server"
             EnableViewState="false"
             CssClass="d-block mb-3" />
 
         <!-- Categories Table -->
         <div class="card border-0 shadow-sm">
             <div class="card-body">
-
                 <div class="table-responsive">
 
-                    <asp:GridView
-                        ID="gvCategories"
-                        runat="server"
+                    <asp:GridView ID="gvCategories" runat="server"
                         AutoGenerateColumns="false"
-                        CssClass="table categories-table table-hover align-middle mb-0"
+                        CssClass="table categories-table custom-table-hover align-middle mb-0"
                         GridLines="None"
                         DataKeyNames="Id"
                         OnRowCommand="gvCategories_RowCommand"
@@ -62,19 +53,45 @@
 
                         <Columns>
 
-                            <asp:BoundField
-                                DataField="Name"
+                            <asp:TemplateField HeaderText="Image">
+                                <ItemStyle Width="90px" />
+
+                                <ItemTemplate>
+                                    <asp:Image ID="imgCategory" runat="server"
+                                        ImageUrl='<%# GetImageUrl(Eval("ImagePath")) %>'
+                                        Visible='<%# !string.IsNullOrEmpty(Convert.ToString(Eval("ImagePath"))) %>'
+                                        Width="55" Height="55"
+                                        Style="object-fit: cover;"
+                                        CssClass="rounded" />
+
+                                    <asp:Panel runat="server"
+                                        Visible='<%# string.IsNullOrEmpty(Convert.ToString(Eval("ImagePath"))) %>'
+                                        CssClass="bg-light rounded d-flex align-items-center justify-content-center"
+                                        Style="width:55px;height:55px;">
+                                        <i class="bi bi-image text-muted fs-4"></i>
+                                    </asp:Panel>
+                                </ItemTemplate>
+                            </asp:TemplateField>
+
+                            <asp:BoundField DataField="Name"
                                 HeaderText="Name" />
+
+                            <asp:TemplateField HeaderText="Featured">
+                                <ItemStyle Width="120px" />
+
+                                <ItemTemplate>
+                                    <asp:Label runat="server"
+                                        Text='<%# Convert.ToBoolean(Eval("IsFeatured")) ? "Featured" : "No" %>'
+                                        CssClass='<%# Convert.ToBoolean(Eval("IsFeatured")) ? "badge bg-success" : "badge bg-secondary" %>' />
+                                </ItemTemplate>
+                            </asp:TemplateField>
 
                             <asp:TemplateField HeaderText="Action">
                                 <ItemStyle Width="150px" />
 
                                 <ItemTemplate>
 
-                                    <!-- Edit Button -->
-                                    <asp:LinkButton
-                                        ID="btnEdit"
-                                        runat="server"
+                                    <asp:LinkButton ID="btnEdit" runat="server"
                                         CommandName="EditCategory"
                                         CommandArgument='<%# Eval("Id") %>'
                                         CssClass="btn btn-sm btn-outline-primary me-2"
@@ -83,10 +100,7 @@
                                         <i class="bi bi-pencil"></i>
                                     </asp:LinkButton>
 
-                                    <!-- Delete Button -->
-                                    <asp:LinkButton
-                                        ID="btnDelete"
-                                        runat="server"
+                                    <asp:LinkButton ID="btnDelete" runat="server"
                                         CommandName="DeleteCategory"
                                         CommandArgument='<%# Eval("Id") %>'
                                         CssClass="btn btn-sm btn-outline-danger"
@@ -112,81 +126,108 @@
 
     <!-- Create / Edit Category Modal -->
     <div class="modal fade"
-         id="categoryModal"
-         tabindex="-1"
-         aria-labelledby="categoryModalLabel"
-         aria-hidden="true">
+        id="categoryModal"
+        tabindex="-1"
+        aria-labelledby="categoryModalLabel"
+        aria-hidden="true">
 
         <div class="modal-dialog modal-dialog-centered">
-
             <div class="modal-content">
 
                 <div class="modal-header">
-
                     <h5 class="modal-title" id="categoryModalLabel">
-                        <asp:Literal
-                            ID="litModalTitle"
-                            runat="server"
+                        <asp:Literal ID="litModalTitle" runat="server"
                             Text="Create Category" />
                     </h5>
 
-                    <button type="button"
-                            class="btn-close"
-                            data-bs-dismiss="modal"
-                            aria-label="Close">
+                    <button type="button" class="btn-close"
+                        data-bs-dismiss="modal" aria-label="Close">
                     </button>
-
                 </div>
 
                 <div class="modal-body">
 
-                    <asp:HiddenField
-                        ID="hfCategoryId"
-                        runat="server" />
+                    <asp:HiddenField ID="hfCategoryId" runat="server" />
 
+                    <!-- Category Name -->
                     <div class="mb-3">
-
-                        <label class="form-label" for="<%= txtCategoryName.ClientID %>">
+                        <label class="form-label"
+                            for="<%= txtCategoryName.ClientID %>">
                             Category Name
                         </label>
 
-                        <asp:TextBox
-                            ID="txtCategoryName"
-                            runat="server"
+                        <asp:TextBox ID="txtCategoryName" runat="server"
                             CssClass="form-control"
                             placeholder="Enter category name"
                             MaxLength="100" />
 
-                        <asp:RequiredFieldValidator
-                            ID="rfvCategoryName"
+                        <asp:RequiredFieldValidator ID="rfvCategoryName"
                             runat="server"
                             ControlToValidate="txtCategoryName"
                             ErrorMessage="Category name is required."
                             CssClass="text-danger small"
                             Display="Dynamic"
                             ValidationGroup="CategoryValidation" />
-
                     </div>
 
-                    <asp:Label
-                        ID="lblModalError"
-                        runat="server"
+                    <!-- Is Featured -->
+                    <div class="mb-3">
+                        <div class="featured-checkbox-container">
+                            <asp:CheckBox ID="chkIsFeatured" runat="server"
+                                CssClass="featured-checkbox" />
+
+                            <asp:Label ID="lblIsFeatured" runat="server"
+                                AssociatedControlID="chkIsFeatured"
+                                CssClass="featured-checkbox-label"
+                                Text="Featured Category" />
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div class="mb-3">
+                        <label class="form-label"
+                            for="<%= txtDescription.ClientID %>">
+                            Description
+                        </label>
+
+                        <asp:TextBox ID="txtDescription" runat="server"
+                            CssClass="form-control"
+                            TextMode="MultiLine"
+                            Rows="3"
+                            placeholder="Enter category description" />
+                    </div>
+
+                    <!-- Images / Videos -->
+                    <div class="mb-3">
+                        <label class="form-label">
+                            Category Images / Videos
+                        </label>
+
+                        <asp:FileUpload ID="fuCategoryFiles" runat="server"
+                            CssClass="form-control"
+                            AllowMultiple="true" />
+
+                        <small class="text-muted">
+                            You can upload multiple images or videos.
+                            When editing, selecting new files replaces existing files.
+                            Leave empty to keep the existing files.
+                        </small>
+                    </div>
+
+                    <asp:Label ID="lblModalError" runat="server"
                         CssClass="text-danger small" />
 
                 </div>
 
                 <div class="modal-footer">
 
-                    <button type="button"
-                            class="btn btn-light"
-                            data-bs-dismiss="modal">
+                    <button type="button" class="btn btn-light"
+                        data-bs-dismiss="modal">
                         Cancel
                     </button>
 
-                    <asp:Button
-                        ID="btnSaveCategory"
-                        runat="server"
-                        Text="Save Category"
+                    <asp:Button ID="btnSaveCategory" runat="server"
+                        Text="Create Category"
                         CssClass="btn btn-primary"
                         ValidationGroup="CategoryValidation"
                         OnClick="btnSaveCategory_Click" />
@@ -199,12 +240,9 @@
 
 
     <script type="text/javascript">
-
         function showCategoryModal() {
             var modalElement = document.getElementById('categoryModal');
-
             var modal = bootstrap.Modal.getOrCreateInstance(modalElement);
-
             modal.show();
         }
     </script>

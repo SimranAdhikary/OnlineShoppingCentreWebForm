@@ -65,6 +65,9 @@ namespace OnlineShoppingCentreWebForm.Data
 
             modelBuilder.Entity<Product>()
                 .Ignore(p => p.Files);
+
+            modelBuilder.Entity<Category>()
+                .Ignore(p => p.Files);
         }
     }
 }
