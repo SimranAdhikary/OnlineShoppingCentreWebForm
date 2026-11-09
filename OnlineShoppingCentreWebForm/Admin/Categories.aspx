@@ -8,28 +8,34 @@
     <div class="container-fluid py-4">
 
         <!-- Page Heading -->
-        <div class="mb-4">
-            <h2 class="fw-bold">Categories</h2>
-            <p class="text-muted mb-0">
-                Manage product categories in your store.
-            </p>
-        </div>
+        <div class="d-flex justify-content-between align-items-center mb-4">
 
-        <!-- Search and Create -->
-        <div class="d-flex gap-2 mb-4">
-
-            <asp:TextBox ID="txtSearch" runat="server"
-                CssClass="form-control"
-                placeholder="Search categories..."
-                AutoPostBack="true"
-                OnTextChanged="txtSearch_TextChanged" />
-
-            <asp:Button ID="btnCreateCategory" runat="server"
+            <div>
+                <h2 class="fw-bold mb-1">Categories</h2>
+                <p class="text-muted mb-0">
+                    Manage product categories in your store.
+                </p>
+            </div>
+        
+            <asp:Button
+                ID="btnCreateCategory"
+                runat="server"
                 Text="+ Create Category"
                 CssClass="btn btn-primary text-nowrap"
                 OnClick="btnCreateCategory_Click"
                 CausesValidation="false" />
-
+        
+        </div>
+        
+        <!-- Search -->
+         <div class="row mb-3">
+            <div class="col-md-5">
+                <asp:TextBox ID="txtSearch" runat="server"
+                    CssClass="form-control"
+                    placeholder="Search categories..."
+                    AutoPostBack="true"
+                    OnTextChanged="txtSearch_TextChanged" />
+            </div>
         </div>
 
         <!-- Feedback Message -->
@@ -44,7 +50,7 @@
 
                     <asp:GridView ID="gvCategories" runat="server"
                         AutoGenerateColumns="false"
-                        CssClass="table categories-table custom-table-hover align-middle mb-0"
+                        CssClass="table categories-table table-hover align-middle mb-0"
                         GridLines="None"
                         DataKeyNames="Id"
                         OnRowCommand="gvCategories_RowCommand"

@@ -78,19 +78,13 @@
                     <span>Users</span>
                 </a>
 
-                <a href="<%: ResolveUrl("~/Admin/Analytics.aspx") %>"
-                   class="<%= GetActiveClass("Analytics") %>">
-                    <span class="nav-icon">⌁</span>
-                    <span>Analytics</span>
-                </a>
-
             </nav>
 
             <div class="sidebar-bottom">
                 <div class="sidebar-admin-info">
-                    <div class="admin-avatar">A</div>
+                    <div class="admin-avatar"><%: AdminInitials %></div>
                     <div class="admin-info-text">
-                        <strong>Administrator</strong>
+                        <strong><%: AdminFullName %></strong>
                         <small><%: Context.User.Identity.Name %></small>
                     </div>
                 </div>
@@ -133,7 +127,34 @@
                         <span class="notification-dot"></span>
                     </button>
 
-                    <div class="topbar-avatar">A</div>
+                    <div class="dropdown">
+                        <button class="topbar-avatar dropdown-toggle"
+                                type="button"
+                                id="adminProfileDropdown"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false">
+                            <%: AdminInitials %>
+                        </button>
+                    
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm"
+                            aria-labelledby="adminProfileDropdown">
+                    
+                            <li>
+                                <a class="dropdown-item" href="/profile">
+                                    <i class="bi bi-person me-2"></i>
+                                    My Profile
+                                </a>
+                            </li>
+                    
+                            <li>
+                                <a class="dropdown-item" href="/">
+                                    <i class="bi bi-house-door me-2"></i>
+                                    Visit Site
+                                </a>
+                            </li>
+                    
+                        </ul>
+                    </div>
                 </div>
 
             </header>

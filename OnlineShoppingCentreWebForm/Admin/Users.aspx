@@ -6,26 +6,35 @@
 <asp:Content ID="Content1" ContentPlaceHolderID="AdminContent" runat="server">
 
     <div class="container-fluid py-4">
-
         <!-- Page Heading -->
-        <div class="mb-4">
-            <h2 class="fw-bold">Users</h2>
-            <p class="text-muted mb-0">Manage registered users and their roles.</p>
-        </div>
-
-        <!-- Search and Create -->
-        <div class="d-flex gap-2 mb-4">
-            <asp:TextBox ID="txtSearch" runat="server"
-                CssClass="form-control"
-                placeholder="Search users..."
-                AutoPostBack="true"
-                OnTextChanged="txtSearch_TextChanged" />
-
-            <asp:Button ID="btnCreateUser" runat="server"
+        <div class="d-flex justify-content-between align-items-center mb-4">
+        
+            <div>
+                <h2 class="fw-bold mb-1">Users</h2>
+                <p class="text-muted mb-0">
+                    Manage registered users and their roles.
+                </p>
+            </div>
+        
+            <asp:Button
+                ID="btnCreateUser"
+                runat="server"
                 Text="+ Create User"
                 CssClass="btn btn-primary text-nowrap"
-                CausesValidation="false"
-                OnClick="btnCreateUser_Click" />
+                OnClick="btnCreateUser_Click"
+                CausesValidation="false" />
+        
+        </div>
+
+        <!-- Search -->
+        <div class="row mb-3">
+            <div class="col-md-5">
+                <asp:TextBox ID="txtSearch" runat="server"
+                    CssClass="form-control"
+                    placeholder="Search users..."
+                    AutoPostBack="true"
+                    OnTextChanged="txtSearch_TextChanged" />
+            </div>
         </div>
 
         <!-- Feedback -->
