@@ -52,9 +52,9 @@ namespace OnlineShoppingCentreWebForm.Infrastructure
                 .As<IUnitOfWork>()
                 .InstancePerRequest();
 
-            //builder.RegisterType<FileRepository>()
-            //    .As<IFileRepository>()
-            //    .InstancePerRequest();
+            builder.RegisterType<FileRepository>()
+                .As<IFileRepository>()
+                .InstancePerRequest();
 
             // Add other repositories here as you create them.
 

@@ -525,3 +525,32 @@
     color: #ffffff !important;
     --bs-table-color-state: #ffffff !important;
 }
+
+.featured-checkbox-container {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.featured-checkbox {
+    appearance: auto !important;
+    -webkit-appearance: checkbox !important;
+    width: 18px !important;
+    height: 18px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: initial !important;
+    border-radius: 2px !important;
+    box-shadow: none !important;
+    background: none !important;
+    cursor: pointer;
+}
+
+.featured-checkbox-label {
+    margin: 0;
+    padding: 0;
+    font-weight: normal;
+    cursor: pointer;
+}

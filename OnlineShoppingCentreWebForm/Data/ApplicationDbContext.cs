@@ -62,6 +62,9 @@ namespace OnlineShoppingCentreWebForm.Data
                 .WithMany(u => u.Carts)
                 .HasForeignKey(c => c.UserId)
                 .WillCascadeOnDelete(false);
+
+            modelBuilder.Entity<Product>()
+                .Ignore(p => p.Files);
         }
     }
 }

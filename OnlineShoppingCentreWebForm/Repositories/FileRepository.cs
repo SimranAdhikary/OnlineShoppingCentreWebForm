@@ -20,7 +20,7 @@ namespace OnlineShoppingCentreWebForm.Repositories
         public FileRepository(ApplicationDbContext context)
         {
             _context = context;
-            _rootPath = HttpContext.Current.Server.MapPath("~/");
+            _rootPath = Path.GetFullPath(HttpContext.Current.Server.MapPath("~/Content/"));
         }
 
         public async Task<List<FileEntity>> UploadFilesAsync(
@@ -39,6 +39,8 @@ namespace OnlineShoppingCentreWebForm.Repositories
                 ownerId.ToString());
 
             Directory.CreateDirectory(uploadDir);
+
+            var isDirectoryExist = Directory.Exists(uploadDir);
 
             foreach (var file in files)
             {
@@ -65,7 +67,7 @@ namespace OnlineShoppingCentreWebForm.Repositories
                     Type = FileValidator.GetFileType(file.FileName),
                     OwnerType = ownerType,
                     OwnerId = ownerId,
-                    Path = "/uploads/" + ownerFolder + "/" +
+                    Path = "/Content/uploads/" + ownerFolder + "/" +
                            ownerId + "/" + newFileName,
                     OriginalName = Path.GetFileName(file.FileName),
                     Size = file.ContentLength
@@ -79,27 +81,55 @@ namespace OnlineShoppingCentreWebForm.Repositories
             return uploaded;
         }
 
-        public async Task DeleteFilesByOwnerAsync(string ownerType, int ownerId)
+        public async Task DeleteFilesByOwnerAsync(string ownerType, int ownerId, bool deleteDirectory = false)
         {
             var files = await _context.Files
                 .Where(f => f.OwnerType == ownerType && f.OwnerId == ownerId)
                 .ToListAsync();
 
-                    foreach (var file in files)
-                    {
-                        var relativePath = file.Path
-                            .TrimStart('/', '\\')
-                            .Replace('/', Path.DirectorySeparatorChar);
+            foreach (var file in files)
+            {
+                var relativePath = file.Path;
+                    //.TrimStart('/', '\\')
+                    //.Replace('/', Path.DirectorySeparatorChar);
 
-                        var fullPath = Path.Combine(_rootPath, relativePath);
+                if (relativePath.StartsWith(
+                    "/Content/",
+                    StringComparison.OrdinalIgnoreCase))
+                {
+                    relativePath = relativePath.Substring("/Content/".Length);
+                }
 
-                        if (File.Exists(fullPath))
-                        {
-                            File.Delete(fullPath);
-                        }
-                    }
+                relativePath = relativePath.TrimStart('/', '\\').Replace(
+                    '/',
+                    Path.DirectorySeparatorChar);
+
+                var fullPath = Path.Combine(_rootPath, relativePath);
+
+                if (File.Exists(fullPath))
+                {
+                    File.Delete(fullPath);
+                }
+            }
 
             _context.Files.RemoveRange(files);
+
+            // Delete the owner's directory if requested.
+            if (deleteDirectory)
+            {
+                var ownerFolder = ownerType.ToLowerInvariant();
+
+                var ownerDirectory = Path.Combine(
+                    _rootPath,
+                    "uploads",
+                    ownerFolder,
+                    ownerId.ToString());
+
+                if (Directory.Exists(ownerDirectory))
+                {
+                    Directory.Delete(ownerDirectory, true);
+                }
+            }
         }
 
         public async Task ReplaceFilesAsync(IEnumerable<HttpPostedFile> files, string ownerType, int ownerId)

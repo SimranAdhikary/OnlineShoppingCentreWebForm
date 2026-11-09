@@ -12,6 +12,7 @@ namespace OnlineShoppingCentreWebForm.Models
         public decimal Price { get; set; }
         public int Stock { get; set; }
         public int CategoryId { get; set; }
+        public bool IsFeatured { get; set; } = false;
 
         public virtual Category Category { get; set; } = null;
         public virtual ICollection<OrderItem> OrderItems { get; set; } = new List<OrderItem>();
