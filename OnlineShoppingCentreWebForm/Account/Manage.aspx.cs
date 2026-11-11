@@ -33,50 +33,215 @@ namespace OnlineShoppingCentreWebForm.Account
 
         public int LoginsCount { get; set; }
 
+        private ApplicationUserManager UserManager
+        {
+            get
+            {
+                return Context.GetOwinContext()
+                              .GetUserManager<ApplicationUserManager>();
+            }
+        }
+
+        private ApplicationUser GetCurrentUser()
+        {
+            if (!User.Identity.IsAuthenticated)
+            {
+                return null;
+            }
+
+            string userId = User.Identity.GetUserId();
+
+            if (string.IsNullOrEmpty(userId))
+            {
+                return null;
+            }
+
+            return UserManager.FindById(userId);
+        }
+
         protected void Page_Load()
         {
-            var manager = Context.GetOwinContext().GetUserManager<ApplicationUserManager>();
+            if (!User.Identity.IsAuthenticated)
+            {
+                Response.Redirect(
+                    ResolveUrl("~/Default.aspx?showLogin=1"),
+                    false
+                );
 
-            HasPhoneNumber = String.IsNullOrEmpty(manager.GetPhoneNumber(User.Identity.GetUserId()));
-
-            // Enable this after setting up two-factor authentientication
-            //PhoneNumber.Text = manager.GetPhoneNumber(User.Identity.GetUserId()) ?? String.Empty;
-
-            TwoFactorEnabled = manager.GetTwoFactorEnabled(User.Identity.GetUserId());
-
-            LoginsCount = manager.GetLogins(User.Identity.GetUserId()).Count;
-
-            var authenticationManager = HttpContext.Current.GetOwinContext().Authentication;
+                Context.ApplicationInstance.CompleteRequest();
+                return;
+            }
 
             if (!IsPostBack)
             {
-                // Determine the sections to render
-                if (HasPassword(manager))
-                {
-                    ChangePassword.Visible = true;
-                }
-                else
-                {
-                    CreatePassword.Visible = true;
-                    ChangePassword.Visible = false;
-                }
+                BindProfile();
+                SetProfileEditMode(false);
+            }
+        }
 
-                // Render success message
-                var message = Request.QueryString["m"];
-                if (message != null)
-                {
-                    // Strip the query string from action
-                    Form.Action = ResolveUrl("~/Account/Manage");
+        private void BindProfile()
+        {
+            ApplicationUser user = GetCurrentUser();
 
-                    SuccessMessage =
-                        message == "ChangePwdSuccess" ? "Your password has been changed."
-                        : message == "SetPwdSuccess" ? "Your password has been set."
-                        : message == "RemoveLoginSuccess" ? "The account was removed."
-                        : message == "AddPhoneNumberSuccess" ? "Phone number has been added"
-                        : message == "RemovePhoneNumberSuccess" ? "Phone number was removed"
-                        : String.Empty;
-                    successMessage.Visible = !String.IsNullOrEmpty(SuccessMessage);
-                }
+            if (user == null)
+            {
+                Response.Redirect(
+                    ResolveUrl("~/Default.aspx?showLogin=1"),
+                    false
+                );
+
+                Context.ApplicationInstance.CompleteRequest();
+                return;
+            }
+
+            // Read-only account information.
+            lblProfileEmail.Text = Server.HtmlEncode(user.Email);
+
+            var roles = UserManager.GetRoles(user.Id);
+
+            lblProfileRole.Text = Server.HtmlEncode(
+                roles.Count > 0
+                    ? string.Join(", ", roles)
+                    : "No role assigned"
+            );
+
+            // Editable personal information.
+            txtProfileFirstName.Text = user.FirstName;
+            txtProfileLastName.Text = user.LastName;
+        }
+
+        private void SetProfileEditMode(bool isEditing)
+        {
+            txtProfileFirstName.Enabled = isEditing;
+            txtProfileLastName.Enabled = isEditing;
+
+            pnlProfileActions.Visible = isEditing;
+
+            // Hide the edit icon while editing.
+            btnEditProfile.Visible = !isEditing;
+        }
+
+        protected void btnEditProfile_Click(object sender, EventArgs e)
+        {
+            lblProfileMessage.Visible = false;
+            lblProfileError.Visible = false;
+
+            SetProfileEditMode(true);
+        }
+
+        protected void btnCancelProfile_Click(object sender, EventArgs e)
+        {
+            BindProfile();
+
+            lblProfileMessage.Visible = false;
+            lblProfileError.Visible = false;
+
+            SetProfileEditMode(false);
+        }
+
+        protected void btnSaveProfile_Click(object sender, EventArgs e)
+        {
+            Page.Validate("ProfileDetails");
+
+            if (!rfvProfileFirstName.IsValid ||
+                !revProfileFirstName.IsValid ||
+                !rfvProfileLastName.IsValid ||
+                !revProfileLastName.IsValid)
+            {
+                SetProfileEditMode(true);
+                return;
+            }
+
+            ApplicationUser user = GetCurrentUser();
+
+            if (user == null)
+            {
+                return;
+            }
+
+            user.FirstName = txtProfileFirstName.Text.Trim();
+            user.LastName = txtProfileLastName.Text.Trim();
+            user.UpdatedAt = DateTime.UtcNow;
+
+            IdentityResult result = UserManager.Update(user);
+
+            if (result.Succeeded)
+            {
+                BindProfile();
+
+                lblProfileMessage.Text =
+                    "Your personal details have been updated successfully.";
+
+                lblProfileMessage.Visible = true;
+                lblProfileError.Visible = false;
+
+                SetProfileEditMode(false);
+            }
+            else
+            {
+                lblProfileError.Text = Server.HtmlEncode(
+                    string.Join(" ", result.Errors)
+                );
+
+                lblProfileError.Visible = true;
+                lblProfileMessage.Visible = false;
+
+                SetProfileEditMode(true);
+            }
+        }
+
+        protected void btnUpdatePassword_Click(object sender, EventArgs e)
+        {
+            Page.Validate("PasswordUpdate");
+
+            if (!rfvCurrentPassword.IsValid ||
+                !rfvNewPassword.IsValid ||
+                !revNewPassword.IsValid ||
+                !rfvConfirmPassword.IsValid ||
+                !cvConfirmPassword.IsValid)
+            {
+                return;
+            }
+
+            ApplicationUser user = GetCurrentUser();
+
+            if (user == null)
+            {
+                return;
+            }
+
+            string currentPassword = txtCurrentPassword.Text;
+            string newPassword = txtNewPassword.Text;
+
+            // ChangePassword verifies the current password and
+            // applies the configured ASP.NET Identity password policy.
+            IdentityResult result = UserManager.ChangePassword(
+                user.Id,
+                currentPassword,
+                newPassword
+            );
+
+            if (result.Succeeded)
+            {
+                // Clear all password fields after successful update.
+                txtCurrentPassword.Text = string.Empty;
+                txtNewPassword.Text = string.Empty;
+                txtConfirmPassword.Text = string.Empty;
+
+                lblPasswordMessage.Text =
+                    "Your password has been updated successfully.";
+
+                lblPasswordMessage.Visible = true;
+                lblPasswordError.Visible = false;
+            }
+            else
+            {
+                lblPasswordError.Text = Server.HtmlEncode(
+                    string.Join(" ", result.Errors)
+                );
+
+                lblPasswordError.Visible = true;
+                lblPasswordMessage.Visible = false;
             }
         }
 

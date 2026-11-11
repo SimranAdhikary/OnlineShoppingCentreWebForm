@@ -60,6 +60,34 @@ namespace OnlineShoppingCentreWebForm
             Page.PreLoad += master_Page_PreLoad;
         }
 
+        protected void Page_PreRender(object sender, EventArgs e)
+        {
+            if (!Context.User.Identity.IsAuthenticated &&
+                Request.QueryString["showLogin"] == "1")
+            {
+                string script =
+                    "window.addEventListener('load', function () {" +
+                    "    var modalElement = document.getElementById('guestAccountModal');" +
+                    "    if (!modalElement) return;" +
+                    "    if (typeof bootstrap === 'undefined') return;" +
+                    "    var modal = bootstrap.Modal.getOrCreateInstance(modalElement);" +
+                    "    modal.show();" +
+                    "    var loginTab = document.getElementById('login-tab');" +
+                    "    if (loginTab) {" +
+                    "        bootstrap.Tab.getOrCreateInstance(loginTab).show();" +
+                    "    }" +
+                    "});";
+
+                ScriptManager.RegisterStartupScript(
+                    Page,
+                    Page.GetType(),
+                    "OpenGuestLoginModal",
+                    script,
+                    true
+                );
+            }
+        }
+
         protected void master_Page_PreLoad(object sender, EventArgs e)
         {
             if (!IsPostBack)
@@ -200,7 +228,8 @@ namespace OnlineShoppingCentreWebForm
 
             // Reload the current page so LoginView displays the
             // authenticated user's account menu.
-            Response.Redirect(Request.RawUrl, false);
+            string returnUrl = Request.Url.GetLeftPart(UriPartial.Path);
+            Response.Redirect(returnUrl, false);
             Context.ApplicationInstance.CompleteRequest();
         }
 
