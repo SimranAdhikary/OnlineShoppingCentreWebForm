@@ -22,7 +22,7 @@
                         <p>View and update your personal information.</p>
                     </div>
         
-                    <<asp:LinkButton ID="btnEditProfile"
+                    <asp:LinkButton ID="btnEditProfile"
                                     runat="server"
                                     CssClass="profile-edit-button"
                                     CausesValidation="false"

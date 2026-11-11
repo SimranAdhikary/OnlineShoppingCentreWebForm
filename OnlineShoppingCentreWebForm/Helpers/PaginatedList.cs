@@ -55,6 +55,7 @@ namespace OnlineShoppingCentreWebForm.Helpers
         }
 
         // Asynchronous pagination for EF6
+
         public static async Task<PaginatedList<T>> CreateAsync(
             IQueryable<T> source,
             int pageIndex,
@@ -68,13 +69,24 @@ namespace OnlineShoppingCentreWebForm.Helpers
 
             int count = await source.CountAsync();
 
+            int totalPages = (int)Math.Ceiling(
+                count / (double)pageSize
+            );
+
+            if (totalPages > 0 && pageIndex > totalPages)
+                pageIndex = totalPages;
+
             var items = await source
                 .Skip((pageIndex - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();
 
             return new PaginatedList<T>(
-                items, count, pageIndex, pageSize);
+                items,
+                count,
+                pageIndex,
+                pageSize
+            );
         }
     }
 }

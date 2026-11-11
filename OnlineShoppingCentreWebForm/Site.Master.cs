@@ -114,6 +114,14 @@ namespace OnlineShoppingCentreWebForm
             if (!IsPostBack)
             {
                 BindCategories();
+
+                // Keep the current search term in the navigation search field.
+                string search = Request.QueryString["search"];
+
+                if (!String.IsNullOrWhiteSpace(search))
+                {
+                    txtProductSearch.Text = search;
+                }
             }
         }
 
