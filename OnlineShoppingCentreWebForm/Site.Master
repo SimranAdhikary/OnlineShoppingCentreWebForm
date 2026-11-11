@@ -68,267 +68,397 @@
             </Scripts>
         </asp:ScriptManager>
 
-        <%-- Navigation bar --%>
-        <nav class="navbar navbar-expand-lg navbar-dark custom-navbar shadow-sm">
-            <div class="container">
 
-                <%-- Brand --%>
-                <a class="navbar-brand fw-bold fs-4"
-                    href="<%: ResolveUrl("~/Default.aspx") %>">
+<!-- Top Information Banner -->
+<div class="shop-info-banner">
+    <div class="container-fluid shop-info-container">
 
-                    <svg xmlns="http://www.w3.org/2000/svg"
-                        width="24"
-                        height="24"
-                        fill="currentColor"
-                        viewBox="0 0 16 16"
-                        class="me-1">
+        <!-- Left: Phone Number -->
+        <div class="shop-info-phone">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="13"
+                 height="13"
+                 fill="currentColor"
+                 viewBox="0 0 16 16">
+                <path d="M3.654 1.328a.678.678 0 0 1 1.015-.063l2.29 2.29c.329.33.445.81.3 1.246l-.547 1.643a.678.678 0 0 0 .16.69l2.994 2.994a.678.678 0 0 0 .69.16l1.643-.547a1.357 1.357 0 0 1 1.246.3l2.29 2.29a.678.678 0 0 1-.063 1.015l-1.03 1.03c-.6.6-1.48.85-2.3.65-2.1-.51-4.1-1.65-5.92-3.47C4.3 9.74 3.16 7.74 2.65 5.64c-.2-.82.05-1.7.65-2.3z"/>
+            </svg>
 
-                        <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0M1.5 8.5A.5.5 0 0 1 2 9v6h1v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5h6V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5M4 15h3v-5H4zm5-5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-2a1 1 0 0 1-1-1zm2 0h-1v3h2v-3z" />
-                    </svg>
+            <a href="tel:9812345678">9812345678</a>
+        </div>
 
-                    Shopping Centre
-                </a>
+        <!-- Center: Promotional Message (Desktop only) -->
+        <div class="shop-info-promotion">
+            <span>50% off on selected products</span>
+            <span class="shop-promotion-divider">|</span>
+            <a href="<%= ResolveUrl("~/Default.aspx") %>">
+                Shop Now
+            </a>
+        </div>
 
-                <%-- Mobile navigation toggle --%>
-                <button class="navbar-toggler"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#navbarNav"
-                    aria-controls="navbarNav"
-                    aria-expanded="false"
-                    aria-label="Toggle navigation">
+        <!-- Right: About Us -->
+        <div class="shop-info-about">
+            <a href="<%= ResolveUrl("~/About.aspx") %>">
+                About Us
+            </a>
+        </div>
 
-                    <span class="navbar-toggler-icon"></span>
-                </button>
+    </div>
+</div>
 
-                <div class="collapse navbar-collapse" id="navbarNav">
+<%-- Navigation bar --%>        
+<nav class="navbar navbar-expand-lg shop-navbar">
+    <div class="container">
 
-                    <%-- Left navigation --%>
-                    <ul class="navbar-nav me-auto">
+        <!-- Brand -->
+        <a class="navbar-brand shop-brand"
+           href="<%: ResolveUrl("~/Default.aspx") %>">
+            <svg xmlns="http://www.w3.org/2000/svg"
+                 width="29" height="29"
+                 fill="currentColor"
+                 viewBox="0 0 16 16">
+                <path d="M2.97 1.35A1 1 0 0 1 3.73 1h8.54a1 1 0 0 1 .76.35l2.609 3.044A1.5 1.5 0 0 1 16 5.37v.255a2.375 2.375 0 0 1-4.25 1.458A2.37 2.37 0 0 1 9.875 8 2.37 2.37 0 0 1 8 7.083 2.37 2.37 0 0 1 6.125 8a2.37 2.37 0 0 1-1.875-.917A2.375 2.375 0 0 1 0 5.625V5.37a1.5 1.5 0 0 1 .361-.976zm1.78 4.275a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0 1.375 1.375 0 1 0 2.75 0V5.37a.5.5 0 0 0-.12-.325L12.27 2H3.73L1.12 5.045A.5.5 0 0 0 1 5.37v.255a1.375 1.375 0 0 0 2.75 0 .5.5 0 0 1 1 0"/>
+                <path d="M1.5 8.5A.5.5 0 0 1 2 9v6h1v-5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v5h6V9a.5.5 0 0 1 1 0v6h.5a.5.5 0 0 1 0 1H.5a.5.5 0 0 1 0-1H1V9a.5.5 0 0 1 .5-.5"/>
+            </svg>
+            <span>Shopping Centre</span>
+        </a>
 
-                        <asp:LoginView runat="server">
+        <!-- Mobile toggle -->
+        <button class="navbar-toggler shop-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#shopNavbarContent"
+                aria-controls="shopNavbarContent"
+                aria-expanded="false"
+                aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
 
-                            <%-- Guest navigation --%>
-                            <AnonymousTemplate>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Default.aspx") %>">Home
+        <div class="collapse navbar-collapse" id="shopNavbarContent">
+
+             <div class="shop-left-nav">
+
+                <%-- Categories dropdown --%>
+                <ul class="navbar-nav shop-main-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link shop-nav-link dropdown-toggle"
+                           href="#"
+                           id="categoriesDropdown"
+                           role="button"
+                           data-bs-toggle="dropdown"
+                           aria-expanded="false">
+                            Categories
+                        </a>
+
+                        <ul class="dropdown-menu shop-dropdown"
+                            aria-labelledby="categoriesDropdown">
+
+                            <asp:Repeater ID="rptCategories" runat="server">
+                                <ItemTemplate>
+                                    <li>
+                                        <a class="dropdown-item"
+                                           href='<%# ResolveUrl("~/Default.aspx?categoryId=" + Eval("Id")) %>'>
+                                            <%#: Eval("Name") %>
+                                        </a>
+                                    </li>
+                                </ItemTemplate>
+                            </asp:Repeater>
+
+                            <asp:PlaceHolder ID="phNoCategories"
+                                runat="server"
+                                Visible="false">
+                                <li>
+                                    <span class="dropdown-item-text text-muted">
+                                        No categories available
+                                    </span>
+                                </li>
+                            </asp:PlaceHolder>
+
+                        </ul>
+                    </li>
+                </ul>
+
+                <%-- Search field --%>
+                <div class="shop-search-wrapper">
+                    <div class="shop-search">
+                        <input type="search"
+                               class="form-control"
+                               placeholder="Search for products..." />
+
+                        <button type="button" class="shop-search-button"
+                                aria-label="Search">
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="18" height="18"
+                                 fill="currentColor"
+                                 viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Right navigation -->
+            <ul class="navbar-nav shop-right-nav">
+
+                <asp:LoginView ID="lvAccount" runat="server">
+
+                    <AnonymousTemplate>
+
+                        <!-- Account -->
+                        <li class="nav-item">
+                            <button type="button"
+                                    class="shop-action-button"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#guestAccountModal">
+
+                                <svg xmlns="http://www.w3.org/2000/svg"
+                                     width="21" height="21"
+                                     fill="currentColor"
+                                     viewBox="0 0 16 16">
+                                    <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z"/>
+                                </svg>
+
+                                <span>Account</span>
+                            </button>
+                        </li>
+                    </AnonymousTemplate>
+
+                    <LoggedInTemplate>
+                        <li class="nav-item dropdown">
+
+                            <a class="nav-link shop-user-dropdown dropdown-toggle"
+                               href="#"
+                               id="customerAccountDropdown"
+                               role="button"
+                               data-bs-toggle="dropdown"
+                               aria-expanded="false">
+
+                                <span><%: CurrentUserDisplayName %></span>
+                            </a>
+
+                            <ul class="dropdown-menu dropdown-menu-end shop-dropdown"
+                                aria-labelledby="customerAccountDropdown">
+
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="<%: ResolveUrl("~/Account/Manage.aspx") %>">
+                                        My Profile
                                     </a>
                                 </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Products.aspx") %>">Products
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="<%: ResolveUrl("~/Orders.aspx") %>">
+                                        My Orders
                                     </a>
                                 </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Contact.aspx") %>">Contact Us
-                                    </a>
-                                </li>
-                            </AnonymousTemplate>
-
-                            <%-- Default authenticated customer navigation --%>
-                            <LoggedInTemplate>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Default.aspx") %>">Home
+                                <li>
+                                    <a class="dropdown-item"
+                                       href="<%: ResolveUrl("~/Cart.aspx") %>">
+                                        My Cart
                                     </a>
                                 </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Products.aspx") %>">Products
-                                    </a>
+                                <li><hr class="dropdown-divider" /></li>
+
+                                <li>
+                                    <asp:LinkButton ID="CustomerLogout"
+                                                    runat="server"
+                                                    CssClass="dropdown-item"
+                                                    CausesValidation="false"
+                                                    OnClick="Logout_Click">
+                                        Logout
+                                    </asp:LinkButton>
                                 </li>
 
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Contact.aspx") %>">Contact Us
-                                    </a>
-                                </li>
-                            </LoggedInTemplate>
+                            </ul>
+                        </li>
+                    </LoggedInTemplate>
 
-                            <%-- Admin navigation --%>
-                            <RoleGroups>
-                                <asp:RoleGroup Roles="Admin">
-                                    <ContentTemplate>
-                                        <li class="nav-item">
-                                            <a class="nav-link"
-                                                href="<%: ResolveUrl("~/Admin") %>">Dashboard
-                                            </a>
-                                        </li>
-
-                                        <li class="nav-item">
-                                            <a class="nav-link"
-                                                href="<%: ResolveUrl("~/Admin/Categories.aspx") %>">Categories
-                                            </a>
-                                        </li>
-
-                                        <li class="nav-item">
-                                            <a class="nav-link"
-                                                href="<%: ResolveUrl("~/Admin/Products.aspx") %>">Products
-                                            </a>
-                                        </li>
-
-                                        <li class="nav-item">
-                                            <a class="nav-link"
-                                                href="<%: ResolveUrl("~/Admin/Orders.aspx") %>">Orders
-                                            </a>
-                                        </li>
-                                    </ContentTemplate>
-                                </asp:RoleGroup>
-                            </RoleGroups>
-
-                        </asp:LoginView>
-
-                    </ul>
-
-                    <%-- Right navigation --%>
-                    <ul class="navbar-nav align-items-lg-center">
-
-                        <asp:LoginView runat="server">
-
-                            <%-- Guest actions --%>
-                            <AnonymousTemplate>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Account/Login.aspx") %>">Login
-                                    </a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="btn btn-outline-light btn-sm ms-lg-2"
-                                        href="<%: ResolveUrl("~/Account/Register.aspx") %>">Register
-                                    </a>
-                                </li>
-                            </AnonymousTemplate>
-
-                            <%-- Customer actions --%>
-                            <LoggedInTemplate>
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Cart.aspx") %>">
-
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            width="18"
-                                            height="18"
-                                            fill="currentColor"
-                                            viewBox="0 0 16 16"
-                                            class="mb-1">
-
-                                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .491.592l-1.5 8A.5.5 0 0 1 13 12H4a.5.5 0 0 1-.491-.408L2.01 3.607 1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.313 7h8.17l1.313-7H3.102zM5 12a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm7 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4zm-7 1a1 1 0 1 1 0 2 1 1 0 0 1 0-2zm7 0a1 1 0 1 1 0 2 1 1 0 0 1 0-2z" />
-                                        </svg>
-
-                                        Cart
-                                    </a>
-                                </li>
-
-                                <li class="nav-item">
-                                    <a class="nav-link"
-                                        href="<%: ResolveUrl("~/Orders.aspx") %>">My Orders
-                                    </a>
-                                </li>
+                    <RoleGroups>
+                        <asp:RoleGroup Roles="Admin">
+                            <ContentTemplate>
 
                                 <li class="nav-item dropdown">
-                                    <a class="nav-link dropdown-toggle"
-                                        href="#"
-                                        id="customerDropdown"
-                                        role="button"
-                                        data-bs-toggle="dropdown"
-                                        aria-expanded="false">
 
-                                        <svg xmlns="http://www.w3.org/2000/svg"
-                                            width="18"
-                                            height="18"
-                                            fill="currentColor"
-                                            viewBox="0 0 16 16"
-                                            class="mb-1 me-1">
+                                    <a class="nav-link shop-user-dropdown dropdown-toggle"
+                                       href="#"
+                                       id="adminAccountDropdown"
+                                       role="button"
+                                       data-bs-toggle="dropdown"
+                                       aria-expanded="false">
 
-                                            <path d="M8 8a3 3 0 1 0 0-6 3 3 0 0 0 0 6m2-3a2 2 0 1 1-4 0 2 2 0 0 1 4 0m4 8c0 1-1 1-1 1H3s-1 0-1-1 1-4 6-4 6 3 6 4m-1-.004c-.001-.246-.154-.986-.832-1.664C11.516 10.68 10.289 10 8 10s-3.516.68-4.168 1.332c-.678.678-.83 1.418-.832 1.664z" />
-                                        </svg>
-
-                                        <%: CurrentUserDisplayName %>
+                                        <span><%: CurrentUserDisplayName %></span>
                                     </a>
 
-                                    <ul class="dropdown-menu dropdown-menu-end"
-                                        aria-labelledby="customerDropdown">
+                                    <ul class="dropdown-menu dropdown-menu-end shop-dropdown"
+                                        aria-labelledby="adminAccountDropdown">
 
                                         <li>
                                             <a class="dropdown-item"
-                                                href="<%: ResolveUrl("~/Account/Manage.aspx") %>">My Profile
+                                               href="<%: ResolveUrl("~/Account/Manage.aspx") %>">
+                                                My Profile
                                             </a>
                                         </li>
 
                                         <li>
-                                            <hr class="dropdown-divider" />
+                                            <a class="dropdown-item"
+                                               href="<%: ResolveUrl("~/Admin") %>">
+                                                Admin Dashboard
+                                            </a>
                                         </li>
 
                                         <li>
-                                            <asp:LinkButton ID="CustomerLogout"
-                                                runat="server"
-                                                CssClass="dropdown-item"
-                                                CausesValidation="false"
-                                                OnClick="Logout_Click">
+                                            <a class="dropdown-item"
+                                               href="<%: ResolveUrl("~/Orders.aspx") %>">
+                                                My Orders
+                                            </a>
+                                        </li>
+
+                                        <li><hr class="dropdown-divider" /></li>
+
+                                        <li>
+                                            <asp:LinkButton ID="AdminLogout"
+                                                            runat="server"
+                                                            CssClass="dropdown-item"
+                                                            CausesValidation="false"
+                                                            OnClick="Logout_Click">
                                                 Logout
                                             </asp:LinkButton>
                                         </li>
 
                                     </ul>
                                 </li>
-                            </LoggedInTemplate>
 
-                            <%-- Admin account dropdown --%>
-                            <RoleGroups>
-                                <asp:RoleGroup Roles="Admin">
-                                    <ContentTemplate>
-                                        <li class="nav-item dropdown">
-                                            <a class="nav-link dropdown-toggle"
-                                                href="#"
-                                                id="adminDropdown"
-                                                role="button"
-                                                data-bs-toggle="dropdown"
-                                                aria-expanded="false">
+                            </ContentTemplate>
+                        </asp:RoleGroup>
+                    </RoleGroups>
 
-                                                <%: CurrentUserDisplayName %>
-                                            </a>
+                </asp:LoginView>
 
-                                            <ul class="dropdown-menu dropdown-menu-end"
-                                                aria-labelledby="adminDropdown">
+                <%-- Cart: visible to everyone --%>
+                <li class="nav-item">
+                    <asp:HyperLink
+                        ID="lnkCart"
+                        runat="server"
+                        NavigateUrl="~/Cart.aspx"
+                        CssClass="nav-link shop-icon-link"
+                        ToolTip="Shopping Cart">
 
-                                                <li>
-                                                    <a class="dropdown-item"
-                                                        href="<%: ResolveUrl("~/Account/Manage.aspx") %>">My Profile
-                                                    </a>
-                                                </li>
+                        <%-- Keep your existing cart SVG icon here --%>
+                        <svg xmlns="http://www.w3.org/2000/svg"
+                             width="22"
+                             height="22"
+                             fill="currentColor"
+                             viewBox="0 0 16 16">
+                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.49-.402L1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.2 6h8.294l1.286-6z"/>
+                            <path d="M5 12a1 1 0 1 0 0 2 1 1 0 0 0 0-2m6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/>
+                        </svg>
 
-                                                <li>
-                                                    <hr class="dropdown-divider" />
-                                                </li>
+                    </asp:HyperLink>
+                </li>
 
-                                                <li>
-                                                    <asp:LinkButton ID="AdminLogout"
-                                                        runat="server"
-                                                        CssClass="dropdown-item"
-                                                        CausesValidation="false"
-                                                        OnClick="Logout_Click">
-                                                        Logout
-                                                    </asp:LinkButton>
-                                                </li>
+            </ul>
 
-                                            </ul>
-                                        </li>
-                                    </ContentTemplate>
-                                </asp:RoleGroup>
-                            </RoleGroups>
+        </div>
+    </div>
+</nav>
 
-                        </asp:LoginView>
+<!-- Guest Account Modal -->
+<div class="modal fade"
+     id="guestAccountModal"
+     tabindex="-1"
+     aria-labelledby="guestAccountModalLabel"
+     aria-hidden="true">
 
-                    </ul>
-                </div>
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+
+        <div class="modal-content shop-auth-modal">
+
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold"
+                    id="guestAccountModalLabel">
+                    Welcome to Shopping Centre
+                </h5>
+
+                <button type="button"
+                        class="btn-close"
+                        data-bs-dismiss="modal"
+                        aria-label="Close">
+                </button>
             </div>
-        </nav>
+
+            <div class="modal-body">
+
+                <ul class="nav nav-pills shop-auth-tabs"
+                    role="tablist">
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active"
+                                id="login-tab"
+                                data-bs-toggle="pill"
+                                data-bs-target="#login-pane"
+                                type="button"
+                                role="tab">
+                            Login
+                        </button>
+                    </li>
+
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link"
+                                id="register-tab"
+                                data-bs-toggle="pill"
+                                data-bs-target="#register-pane"
+                                type="button"
+                                role="tab">
+                            Register
+                        </button>
+                    </li>
+
+                </ul>
+
+                <div class="tab-content pt-4">
+
+                    <div class="tab-pane fade show active"
+                         id="login-pane"
+                         role="tabpanel">
+
+                        <p class="text-muted small">
+                            Sign in to access your account, orders and shopping cart.
+                        </p>
+
+                        <a href="<%: ResolveUrl("~/Account/Login.aspx") %>"
+                           class="btn shop-auth-primary w-100">
+                            Continue to Login
+                        </a>
+
+                    </div>
+
+                    <div class="tab-pane fade"
+                         id="register-pane"
+                         role="tabpanel">
+
+                        <p class="text-muted small">
+                            Create an account and start shopping with us.
+                        </p>
+
+                        <a href="<%: ResolveUrl("~/Account/Register.aspx") %>"
+                           class="btn shop-auth-primary w-100">
+                            Create Account
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+</div>
+
 
         <%-- Main page content --%>
         <main class="container flex-grow-1 py-4">

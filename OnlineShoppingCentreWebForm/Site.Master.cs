@@ -1,11 +1,16 @@
 ﻿
-using System;
-using System.Web;
-using System.Web.Security;
-using System.Web.UI;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
 using OnlineShoppingCentreWebForm.Models;
+using OnlineShoppingCentreWebForm.Repositories.Interfaces;
+using System;
+using System.Data.Entity;
+using System.Linq;
+using System.Threading.Tasks;
+using System.Web;
+using System.Web.Security;
+using System.Web.UI;
+using System.Threading.Tasks;
 
 namespace OnlineShoppingCentreWebForm
 {
@@ -15,6 +20,10 @@ namespace OnlineShoppingCentreWebForm
         private const string AntiXsrfUserNameKey = "__AntiXsrfUserName";
 
         private string _antiXsrfTokenValue;
+        private string _currentUserDisplayName;
+        private bool _userDisplayNameLoaded = false;
+
+        public IRepository<Category> CategoryRepository { get; set; }
 
         protected void Page_Init(object sender, EventArgs e)
         {
@@ -75,6 +84,28 @@ namespace OnlineShoppingCentreWebForm
 
         protected void Page_Load(object sender, EventArgs e)
         {
+            if (!IsPostBack)
+            {
+                BindCategories();
+            }
+        }
+
+        private void BindCategories()
+        {
+            if (CategoryRepository == null)
+            {
+                throw new InvalidOperationException(
+                    "CategoryRepository has not been injected into SiteMaster.");
+            }
+
+            var categories = CategoryRepository.GetAll()
+                .OrderBy(c => c.Name)
+                .ToList();
+
+            rptCategories.DataSource = categories;
+            rptCategories.DataBind();
+
+            phNoCategories.Visible = categories.Count == 0;
         }
 
         // Display the user's first name in the navigation bar.
@@ -82,11 +113,17 @@ namespace OnlineShoppingCentreWebForm
         {
             get
             {
+                if (_userDisplayNameLoaded)
+                    return _currentUserDisplayName;
+
+                _userDisplayNameLoaded = true;
+                _currentUserDisplayName = "Account";
+
                 if (Context.User == null ||
                     Context.User.Identity == null ||
                     !Context.User.Identity.IsAuthenticated)
                 {
-                    return "Account";
+                    return _currentUserDisplayName;
                 }
 
                 try
@@ -101,15 +138,21 @@ namespace OnlineShoppingCentreWebForm
                     if (user != null &&
                         !String.IsNullOrWhiteSpace(user.FirstName))
                     {
-                        return user.FirstName;
+                        _currentUserDisplayName = user.FirstName;
+                    }
+                    else
+                    {
+                        _currentUserDisplayName =
+                            Context.User.Identity.GetUserName();
                     }
                 }
                 catch
                 {
-                    // Fall back to the username if the user lookup fails.
+                    _currentUserDisplayName =
+                        Context.User.Identity.GetUserName();
                 }
 
-                return Context.User.Identity.GetUserName();
+                return _currentUserDisplayName;
             }
         }
 
