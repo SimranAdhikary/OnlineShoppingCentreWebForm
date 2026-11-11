@@ -373,7 +373,7 @@
      aria-labelledby="guestAccountModalLabel"
      aria-hidden="true">
 
-    <div class="modal-dialog modal-dialog-centered modal-sm">
+    <div class="modal-dialog modal-dialog-centered modal-lg shop-auth-dialog">
 
         <div class="modal-content shop-auth-modal">
 
@@ -420,36 +420,293 @@
                 </ul>
 
                 <div class="tab-content pt-4">
-
                     <div class="tab-pane fade show active"
                          id="login-pane"
-                         role="tabpanel">
-
-                        <p class="text-muted small">
+                         role="tabpanel"
+                         aria-labelledby="login-tab">
+                    
+                        <p class="text-muted small mb-4">
                             Sign in to access your account, orders and shopping cart.
                         </p>
-
-                        <a href="<%: ResolveUrl("~/Account/Login.aspx") %>"
-                           class="btn shop-auth-primary w-100">
-                            Continue to Login
-                        </a>
-
+                    
+                        <asp:Panel ID="pnlLoginForm" runat="server">
+                    
+                            <div class="mb-3">
+                                <asp:Label ID="lblLoginEmail"
+                                           runat="server"
+                                           AssociatedControlID="txtModalLoginEmail"
+                                           CssClass="form-label shop-auth-label">
+                                    Email address
+                                </asp:Label>
+                    
+                                <asp:TextBox ID="txtModalLoginEmail"
+                                             runat="server"
+                                             TextMode="Email"
+                                             CssClass="form-control shop-auth-input"
+                                             placeholder="Enter your email address"
+                                             MaxLength="256" />
+                    
+                                <asp:RequiredFieldValidator
+                                    ID="rfvLoginEmail"
+                                    runat="server"
+                                    ControlToValidate="txtModalLoginEmail"
+                                    ValidationGroup="LoginModal"
+                                    ErrorMessage="Please enter your email address."
+                                    CssClass="shop-auth-validation"
+                                    Display="Dynamic" />
+                    
+                                <asp:RegularExpressionValidator
+                                    ID="revLoginEmail"
+                                    runat="server"
+                                    ControlToValidate="txtModalLoginEmail"
+                                    ValidationGroup="LoginModal"
+                                    ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                                    ErrorMessage="Please enter a valid email address."
+                                    CssClass="shop-auth-validation"
+                                    Display="Dynamic" />
+                            </div>
+                    
+                            <div class="mb-3">
+                                <asp:Label ID="lblLoginPassword"
+                                           runat="server"
+                                           AssociatedControlID="txtModalLoginPassword"
+                                           CssClass="form-label shop-auth-label">
+                                    Password
+                                </asp:Label>
+                    
+                                <asp:TextBox ID="txtModalLoginPassword"
+                                             runat="server"
+                                             TextMode="Password"
+                                             CssClass="form-control shop-auth-input"
+                                             placeholder="Enter your password"
+                                             MaxLength="100" />
+                    
+                                <asp:RequiredFieldValidator
+                                    ID="rfvLoginPassword"
+                                    runat="server"
+                                    ControlToValidate="txtModalLoginPassword"
+                                    ValidationGroup="LoginModal"
+                                    ErrorMessage="Please enter your password."
+                                    CssClass="shop-auth-validation"
+                                    Display="Dynamic" />
+                            </div>
+                    
+                            <asp:Label ID="lblLoginError"
+                                       runat="server"
+                                       CssClass="shop-auth-error"
+                                       Visible="false"
+                                       EnableViewState="false" />
+                    
+                            <asp:LinkButton ID="btnModalLogin"
+                                            runat="server"
+                                            CssClass="btn shop-auth-primary w-100"
+                                            ValidationGroup="LoginModal"
+                                            OnClick="ModalLogin_Click">
+                                Login
+                            </asp:LinkButton>
+                    
+                        </asp:Panel>
+                    
                     </div>
 
-                    <div class="tab-pane fade"
-                         id="register-pane"
-                         role="tabpanel">
 
-                        <p class="text-muted small">
-                            Create an account and start shopping with us.
-                        </p>
-
-                        <a href="<%: ResolveUrl("~/Account/Register.aspx") %>"
-                           class="btn shop-auth-primary w-100">
+                    
+                <div class="tab-pane fade"
+                     id="register-pane"
+                     role="tabpanel"
+                     aria-labelledby="register-tab">
+                
+                    <p class="text-muted small mb-4">
+                        Create your account and start shopping with us.
+                    </p>
+                
+                    <asp:Panel ID="pnlRegisterForm" runat="server">
+                
+                        <%-- First Name and Last Name --%>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <asp:Label ID="lblRegisterFirstName"
+                                           runat="server"
+                                           AssociatedControlID="txtRegisterFirstName"
+                                           CssClass="form-label shop-auth-label">
+                                    First Name
+                                </asp:Label>
+                
+                                <asp:TextBox ID="txtRegisterFirstName"
+                                             runat="server"
+                                             CssClass="form-control shop-auth-input"
+                                             placeholder="Enter first name"
+                                             MaxLength="50" />
+                
+                                <asp:RequiredFieldValidator
+                                    ID="rfvRegisterFirstName"
+                                    runat="server"
+                                    ControlToValidate="txtRegisterFirstName"
+                                    ValidationGroup="RegisterModal"
+                                    ErrorMessage="First name is required."
+                                    CssClass="shop-auth-validation"
+                                    Display="Dynamic" />
+                            </div>
+                
+                            <div class="col-md-6 mb-3">
+                                <asp:Label ID="lblRegisterLastName"
+                                           runat="server"
+                                           AssociatedControlID="txtRegisterLastName"
+                                           CssClass="form-label shop-auth-label">
+                                    Last Name
+                                </asp:Label>
+                
+                                <asp:TextBox ID="txtRegisterLastName"
+                                             runat="server"
+                                             CssClass="form-control shop-auth-input"
+                                             placeholder="Enter last name"
+                                             MaxLength="50" />
+                
+                                <asp:RequiredFieldValidator
+                                    ID="rfvRegisterLastName"
+                                    runat="server"
+                                    ControlToValidate="txtRegisterLastName"
+                                    ValidationGroup="RegisterModal"
+                                    ErrorMessage="Last name is required."
+                                    CssClass="shop-auth-validation"
+                                    Display="Dynamic" />
+                            </div>
+                        </div>
+                
+                        <%-- Email / Username --%>
+                        <div class="mb-3">
+                            <asp:Label ID="lblRegisterEmail"
+                                       runat="server"
+                                       AssociatedControlID="txtRegisterEmail"
+                                       CssClass="form-label shop-auth-label">
+                                Username / Email
+                            </asp:Label>
+                
+                            <asp:TextBox ID="txtRegisterEmail"
+                                         runat="server"
+                                         TextMode="Email"
+                                         CssClass="form-control shop-auth-input"
+                                         placeholder="Enter your email address"
+                                         MaxLength="256" />
+                
+                            <asp:RequiredFieldValidator
+                                ID="rfvRegisterEmail"
+                                runat="server"
+                                ControlToValidate="txtRegisterEmail"
+                                ValidationGroup="RegisterModal"
+                                ErrorMessage="Email address is required."
+                                CssClass="shop-auth-validation"
+                                Display="Dynamic" />
+                
+                            <asp:RegularExpressionValidator
+                                ID="revRegisterEmail"
+                                runat="server"
+                                ControlToValidate="txtRegisterEmail"
+                                ValidationGroup="RegisterModal"
+                                ValidationExpression="^[^@\s]+@[^@\s]+\.[^@\s]+$"
+                                ErrorMessage="Please enter a valid email address."
+                                CssClass="shop-auth-validation"
+                                Display="Dynamic" />
+                        </div>
+                
+                        <%-- Password --%>
+                        <div class="mb-3">
+                            <asp:Label ID="lblRegisterPassword"
+                                       runat="server"
+                                       AssociatedControlID="txtRegisterPassword"
+                                       CssClass="form-label shop-auth-label">
+                                Password
+                            </asp:Label>
+                
+                            <asp:TextBox ID="txtRegisterPassword"
+                                         runat="server"
+                                         TextMode="Password"
+                                         CssClass="form-control shop-auth-input"
+                                         placeholder="Create a password"
+                                         MaxLength="100" />
+                
+                            <asp:RequiredFieldValidator
+                                ID="rfvRegisterPassword"
+                                runat="server"
+                                ControlToValidate="txtRegisterPassword"
+                                ValidationGroup="RegisterModal"
+                                ErrorMessage="Password is required."
+                                CssClass="shop-auth-validation"
+                                Display="Dynamic" />
+                
+                            <asp:RegularExpressionValidator
+                                ID="revRegisterPassword"
+                                runat="server"
+                                ControlToValidate="txtRegisterPassword"
+                                ValidationGroup="RegisterModal"
+                                ValidationExpression="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,100}$"
+                                ErrorMessage="Password must be at least 8 characters and include an uppercase letter, a lowercase letter and a number."
+                                CssClass="shop-auth-validation"
+                                Display="Dynamic" />
+                
+                            <small class="form-text text-muted">
+                                Use at least 8 characters, including uppercase,
+                                lowercase and a number.
+                            </small>
+                        </div>
+                
+                        <%-- Confirm Password --%>
+                        <div class="mb-3">
+                            <asp:Label ID="lblRegisterConfirmPassword"
+                                       runat="server"
+                                       AssociatedControlID="txtRegisterConfirmPassword"
+                                       CssClass="form-label shop-auth-label">
+                                Confirm Password
+                            </asp:Label>
+                
+                            <asp:TextBox ID="txtRegisterConfirmPassword"
+                                         runat="server"
+                                         TextMode="Password"
+                                         CssClass="form-control shop-auth-input"
+                                         placeholder="Confirm your password"
+                                         MaxLength="100" />
+                
+                            <asp:RequiredFieldValidator
+                                ID="rfvRegisterConfirmPassword"
+                                runat="server"
+                                ControlToValidate="txtRegisterConfirmPassword"
+                                ValidationGroup="RegisterModal"
+                                ErrorMessage="Please confirm your password."
+                                CssClass="shop-auth-validation"
+                                Display="Dynamic" />
+                
+                            <asp:CompareValidator
+                                ID="cvRegisterConfirmPassword"
+                                runat="server"
+                                ControlToValidate="txtRegisterConfirmPassword"
+                                ControlToCompare="txtRegisterPassword"
+                                ValidationGroup="RegisterModal"
+                                Operator="Equal"
+                                Type="String"
+                                ErrorMessage="Passwords do not match."
+                                CssClass="shop-auth-validation"
+                                Display="Dynamic" />
+                        </div>
+                
+                        <%-- Identity registration errors --%>
+                        <asp:Label ID="lblRegisterError"
+                                   runat="server"
+                                   CssClass="shop-auth-error"
+                                   Visible="false"
+                                   EnableViewState="false" />
+                
+                        <asp:LinkButton ID="btnModalRegister"
+                                        runat="server"
+                                        CssClass="btn shop-auth-primary w-100"
+                                        ValidationGroup="RegisterModal"
+                                        OnClick="ModalRegister_Click">
                             Create Account
-                        </a>
+                        </asp:LinkButton>
+                
+                    </asp:Panel>
+                
+                </div>
 
-                    </div>
 
                 </div>
 

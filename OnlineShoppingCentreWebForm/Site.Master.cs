@@ -10,7 +10,6 @@ using System.Threading.Tasks;
 using System.Web;
 using System.Web.Security;
 using System.Web.UI;
-using System.Threading.Tasks;
 
 namespace OnlineShoppingCentreWebForm
 {
@@ -155,6 +154,149 @@ namespace OnlineShoppingCentreWebForm
                 return _currentUserDisplayName;
             }
         }
+
+
+        protected void ModalLogin_Click(object sender, EventArgs e)
+        {
+            // Run validation for the login form only.
+            Page.Validate("LoginModal");
+
+            if (!rfvLoginEmail.IsValid ||
+                !revLoginEmail.IsValid ||
+                !rfvLoginPassword.IsValid)
+            {
+                ShowGuestAccountModal("login");
+                return;
+            }
+
+            string email = txtModalLoginEmail.Text.Trim();
+            string password = txtModalLoginPassword.Text;
+
+            // Get the existing ASP.NET Identity managers from OWIN.
+            ApplicationUserManager userManager =
+                Context.GetOwinContext()
+                       .GetUserManager<ApplicationUserManager>();
+
+            ApplicationSignInManager signInManager =
+                Context.GetOwinContext()
+                       .Get<ApplicationSignInManager>();
+
+            // Find the account using its email address.
+            ApplicationUser user = userManager.FindByEmail(email);
+
+            // Use a generic message so we do not reveal whether
+            // an email address is registered.
+            if (user == null || !userManager.CheckPassword(user, password))
+            {
+                lblLoginError.Text = "Invalid email address or password.";
+                lblLoginError.Visible = true;
+
+                ShowGuestAccountModal("login");
+                return;
+            }
+
+            // Sign in using the existing ASP.NET Identity configuration.
+            signInManager.SignIn(user, false, false);
+
+            // Reload the current page so LoginView displays the
+            // authenticated user's account menu.
+            Response.Redirect(Request.RawUrl, false);
+            Context.ApplicationInstance.CompleteRequest();
+        }
+
+
+        private void ShowGuestAccountModal(string activeTab)
+        {
+            string script =
+                "var modalElement = document.getElementById('guestAccountModal');" +
+                "var modal = bootstrap.Modal.getOrCreateInstance(modalElement);" +
+                "modal.show();" +
+                "var tabElement = document.getElementById('" + activeTab + "-tab');" +
+                "if (tabElement) {" +
+                "   bootstrap.Tab.getOrCreateInstance(tabElement).show();" +
+                "}";
+
+            ScriptManager.RegisterStartupScript(
+                Page,
+                Page.GetType(),
+                "ShowGuestAccountModal",
+                script,
+                true
+            );
+        }
+
+
+
+        protected void ModalRegister_Click(object sender, EventArgs e)
+        {
+            // Validate only the registration form.
+            Page.Validate("RegisterModal");
+
+            if (!rfvRegisterFirstName.IsValid ||
+                !rfvRegisterLastName.IsValid ||
+                !rfvRegisterEmail.IsValid ||
+                !revRegisterEmail.IsValid ||
+                !rfvRegisterPassword.IsValid ||
+                !revRegisterPassword.IsValid ||
+                !rfvRegisterConfirmPassword.IsValid ||
+                !cvRegisterConfirmPassword.IsValid)
+            {
+                ShowGuestAccountModal("register");
+                return;
+            }
+
+            string firstName = txtRegisterFirstName.Text.Trim();
+            string lastName = txtRegisterLastName.Text.Trim();
+            string email = txtRegisterEmail.Text.Trim();
+            string password = txtRegisterPassword.Text;
+
+            // Get the existing ASP.NET Identity managers.
+            ApplicationUserManager userManager =
+                Context.GetOwinContext()
+                       .GetUserManager<ApplicationUserManager>();
+
+            ApplicationSignInManager signInManager =
+                Context.GetOwinContext()
+                       .Get<ApplicationSignInManager>();
+
+            // Create the new user.
+            ApplicationUser user = new ApplicationUser
+            {
+                UserName = email,
+                Email = email,
+                FirstName = firstName,
+                LastName = lastName,
+                CreatedAt = DateTime.UtcNow,
+                UpdatedAt = DateTime.UtcNow
+            };
+
+            // ASP.NET Identity validates the password and creates the account.
+            IdentityResult result = userManager.Create(user, password);
+
+            if (result.Succeeded)
+            {
+                // Sign in the newly registered user.
+                signInManager.SignIn(user, false, false);
+
+                // Reload the current page to update the navigation bar.
+                Response.Redirect(Request.RawUrl, false);
+                Context.ApplicationInstance.CompleteRequest();
+
+                return;
+            }
+
+            // Display Identity errors, such as an existing email
+            // address or a password that does not meet Identity policy.
+            lblRegisterError.Text = Server.HtmlEncode(
+                string.Join(" ", result.Errors)
+            );
+
+            lblRegisterError.Visible = true;
+
+            ShowGuestAccountModal("register");
+        }
+
+
 
         // Log out the current user using ASP.NET Identity and OWIN.
         protected void Logout_Click(object sender, EventArgs e)
