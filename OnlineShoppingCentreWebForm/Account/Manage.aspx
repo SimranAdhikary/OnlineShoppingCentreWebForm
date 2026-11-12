@@ -102,7 +102,7 @@
                             runat="server"
                             ControlToValidate="txtProfileFirstName"
                             ValidationGroup="ProfileDetails"
-                            ValidationExpression="^[\p{L}][\p{L}\s'-]{0,49}$"
+                            ValidationExpression="^[a-zA-Z][a-zA-Z\s'-]{0,49}$"
                             ErrorMessage="Please enter a valid first name (maximum 50 characters)."
                             CssClass="profile-validation"
                             Display="Dynamic" />
@@ -137,7 +137,7 @@
                             runat="server"
                             ControlToValidate="txtProfileLastName"
                             ValidationGroup="ProfileDetails"
-                            ValidationExpression="^[\p{L}][\p{L}\s'-]{0,49}$"
+                            ValidationExpression="^[a-zA-Z][a-zA-Z\s'-]{0,49}$"
                             ErrorMessage="Please enter a valid last name (maximum 50 characters)."
                             CssClass="profile-validation"
                             Display="Dynamic" />
