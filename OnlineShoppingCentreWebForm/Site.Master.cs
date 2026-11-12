@@ -2,6 +2,7 @@
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
 using OnlineShoppingCentreWebForm.Models;
+using OnlineShoppingCentreWebForm.Repositories;
 using OnlineShoppingCentreWebForm.Repositories.Interfaces;
 using System;
 using System.Data.Entity;
@@ -23,6 +24,7 @@ namespace OnlineShoppingCentreWebForm
         private bool _userDisplayNameLoaded = false;
 
         public IRepository<Category> CategoryRepository { get; set; }
+        public ICartRepository CartRepository { get; set; }
 
         protected void Page_Init(object sender, EventArgs e)
         {
@@ -123,6 +125,7 @@ namespace OnlineShoppingCentreWebForm
                     txtProductSearch.Text = search;
                 }
             }
+            RefreshCartCount();
         }
 
         private void BindCategories()
@@ -191,6 +194,41 @@ namespace OnlineShoppingCentreWebForm
             }
         }
 
+        public void RefreshCartCount()
+        {
+            lblCartCount.Visible = false;
+            lblCartCount.Text = String.Empty;
+
+            // Do not display a cart count for anonymous users.
+            if (Context.User == null ||
+                !Context.User.Identity.IsAuthenticated)
+            {
+                return;
+            }
+
+            if (CartRepository == null)
+            {
+                throw new InvalidOperationException(
+                    "CartRepository has not been injected into Site.Master."
+                );
+            }
+
+            string userId = Context.User.Identity.GetUserId();
+
+            if (String.IsNullOrWhiteSpace(userId))
+                return;
+
+            int cartCount = CartRepository.GetCartItemCount(userId);
+
+            if (cartCount > 0)
+            {
+                lblCartCount.Text = cartCount > 99
+                    ? "99+"
+                    : cartCount.ToString();
+
+                lblCartCount.Visible = true;
+            }
+        }
 
         protected void ModalLogin_Click(object sender, EventArgs e)
         {

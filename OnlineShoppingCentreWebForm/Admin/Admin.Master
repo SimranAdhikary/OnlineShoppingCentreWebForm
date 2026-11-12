@@ -141,7 +141,7 @@
                             aria-labelledby="adminProfileDropdown">
                     
                             <li>
-                                <a class="dropdown-item" href="/profile">
+                                <a class="dropdown-item" href="/Account/Manage">
                                     <i class="bi bi-person me-2"></i>
                                     My Profile
                                 </a>

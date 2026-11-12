@@ -15,5 +15,6 @@ namespace OnlineShoppingCentreWebForm.Repositories.Interfaces
         Task RemoveFromCartAsync(string userId, int productId);
         Task ClearCartAsync(string userId);
         Task<int> GetCartItemCountAsync(string userId);
+        int GetCartItemCount(string userId);
     }
 }

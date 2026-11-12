@@ -350,7 +350,6 @@
                     </RoleGroups>
 
                 </asp:LoginView>
-
                 <%-- Cart: visible to everyone --%>
                 <li class="nav-item">
                     <asp:HyperLink
@@ -359,17 +358,27 @@
                         NavigateUrl="~/Cart.aspx"
                         CssClass="nav-link shop-icon-link"
                         ToolTip="Shopping Cart">
-
-                        <%-- Keep your existing cart SVG icon here --%>
-                        <svg xmlns="http://www.w3.org/2000/svg"
-                             width="22"
-                             height="22"
-                             fill="currentColor"
-                             viewBox="0 0 16 16">
-                            <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.49-.402L1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.2 6h8.294l1.286-6z"/>
-                            <path d="M5 12a1 1 0 1 0 0 2 1 1 0 0 0 0-2m6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/>
-                        </svg>
-
+                
+                        <span class="shop-cart-icon-wrapper">
+                
+                            <svg xmlns="http://www.w3.org/2000/svg"
+                                 width="22"
+                                 height="22"
+                                 fill="currentColor"
+                                 viewBox="0 0 16 16">
+                                <path d="M0 1.5A.5.5 0 0 1 .5 1H2a.5.5 0 0 1 .485.379L2.89 3H14.5a.5.5 0 0 1 .49.598l-1.5 7A.5.5 0 0 1 13 11H4a.5.5 0 0 1-.49-.402L1.61 2H.5a.5.5 0 0 1-.5-.5zM3.102 4l1.2 6h8.294l1.286-6z"/>
+                                <path d="M5 12a1 1 0 1 0 0 2 1 1 0 0 0 0-2m6 0a1 1 0 1 0 0 2 1 1 0 0 0 0-2"/>
+                            </svg>
+                
+                            <asp:Label
+                                ID="lblCartCount"
+                                runat="server"
+                                CssClass="shop-cart-count"
+                                Visible="false"
+                                EnableViewState="false" />
+                
+                        </span>
+                
                     </asp:HyperLink>
                 </li>
 

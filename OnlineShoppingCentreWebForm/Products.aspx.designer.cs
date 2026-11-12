@@ -42,6 +42,15 @@ namespace OnlineShoppingCentreWebForm
         protected global::System.Web.UI.WebControls.Label lblResultsCount;
 
         /// <summary>
+        /// lblCartMessage control.
+        /// </summary>
+        /// <remarks>
+        /// Auto-generated field.
+        /// To modify move field declaration from designer file to code-behind file.
+        /// </remarks>
+        protected global::System.Web.UI.WebControls.Label lblCartMessage;
+
+        /// <summary>
         /// pnlProducts control.
         /// </summary>
         /// <remarks>

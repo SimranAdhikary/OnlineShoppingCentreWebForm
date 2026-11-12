@@ -22,7 +22,7 @@ namespace OnlineShoppingCentreWebForm.Repositories
         public async Task<Cart> GetCartAsync(string userId)
         {
             var cart = await _context.Carts
-                .Include("Items.Product.Files")
+                .Include("Items.Product")
                 .FirstOrDefaultAsync(c => c.UserId == userId);
 
             if (cart == null)
@@ -99,6 +99,17 @@ namespace OnlineShoppingCentreWebForm.Repositories
                 .FirstOrDefaultAsync(c => c.UserId == userId);
 
             return cart?.Items.Sum(ci => ci.Quantity) ?? 0;
+        }
+
+        public int GetCartItemCount(string userId)
+        {
+            if (String.IsNullOrWhiteSpace(userId))
+                return 0;
+
+            return _context.CartItems
+                .Where(ci => ci.Cart.UserId == userId)
+                .Select(ci => (int?)ci.Quantity)
+                .Sum() ?? 0;
         }
     }
 }

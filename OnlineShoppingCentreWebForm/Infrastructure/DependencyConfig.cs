@@ -48,6 +48,10 @@ namespace OnlineShoppingCentreWebForm.Infrastructure
                 .As<IOrderRepository>()
                 .InstancePerRequest();
 
+            builder.RegisterType<CartRepository>()
+                .As<ICartRepository>()
+                .InstancePerRequest();
+
             builder.RegisterType<UnitOfWork>()
                 .As<IUnitOfWork>()
                 .InstancePerRequest();
@@ -55,6 +59,7 @@ namespace OnlineShoppingCentreWebForm.Infrastructure
             builder.RegisterType<FileRepository>()
                 .As<IFileRepository>()
                 .InstancePerRequest();
+
 
             // Add other repositories here as you create them.
 

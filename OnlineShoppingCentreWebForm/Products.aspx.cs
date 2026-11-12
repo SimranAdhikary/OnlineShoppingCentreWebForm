@@ -1,14 +1,17 @@
 ﻿
+using Microsoft.AspNet.Identity;
 using OnlineShoppingCentreWebForm.Helpers;
 using OnlineShoppingCentreWebForm.Models;
 using OnlineShoppingCentreWebForm.Repositories.Interfaces;
 using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Globalization;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace OnlineShoppingCentreWebForm
 {
@@ -19,6 +22,8 @@ namespace OnlineShoppingCentreWebForm
         public IRepository<Product> ProductRepository { get; set; }
         public IRepository<Category> CategoryRepository { get; set; }
         public IRepository<FileEntity> FileRepository { get; set; }
+        public ICartRepository CartRepository { get; set; }
+        public IUnitOfWork UnitOfWork { get; set; }
 
         private int _currentPage = 1;
         private int _totalPages = 0;
@@ -184,29 +189,50 @@ namespace OnlineShoppingCentreWebForm
                 );
 
             // Prepare product card data.
-            List<ProductListItem> productItems =
-                paginatedProducts.Select(p =>
+            // Get the current user's cart quantities.
+            Dictionary<int, int> cartQuantities = new Dictionary<int, int>();
+
+            if (Context.User != null &&
+                Context.User.Identity.IsAuthenticated)
+            {
+                string userId = Context.User.Identity.GetUserId();
+
+                Cart cart = await CartRepository.GetCartAsync(userId);
+
+                if (cart != null && cart.Items != null)
                 {
-                    string imagePath = null;
+                    cartQuantities = cart.Items
+                        .GroupBy(ci => ci.ProductId)
+                        .ToDictionary(
+                            g => g.Key,
+                            g => g.Sum(ci => ci.Quantity)
+                        );
+                }
+            }
 
-                    imageLookup.TryGetValue(
-                        p.Id,
-                        out imagePath
-                    );
+            // Create product list items.
+            List<ProductListItem> productItems = paginatedProducts.Select(p =>
+            {
+                string imagePath = null;
+                imageLookup.TryGetValue(p.Id, out imagePath);
 
-                    return new ProductListItem
-                    {
-                        Id = p.Id,
-                        Name = p.Name,
-                        CategoryName = p.Category != null
-                            ? p.Category.Name
-                            : "Uncategorized",
-                        Price = p.Price,
-                        Stock = p.Stock,
-                        IsFeatured = p.IsFeatured,
-                        ImagePath = imagePath
-                    };
-                }).ToList();
+                int cartQuantity = 0;
+                cartQuantities.TryGetValue(p.Id, out cartQuantity);
+
+                return new ProductListItem
+                {
+                    Id = p.Id,
+                    Name = p.Name,
+                    CategoryName = p.Category != null
+                        ? p.Category.Name
+                        : "Uncategorized",
+                    Price = p.Price,
+                    Stock = p.Stock,
+                    IsFeatured = p.IsFeatured,
+                    ImagePath = imagePath,
+                    CartQuantity = cartQuantity
+                };
+            }).ToList();
 
             // Bind product cards.
             rptProducts.DataSource = productItems;
@@ -347,6 +373,25 @@ namespace OnlineShoppingCentreWebForm
                 : "products-page-button";
         }
 
+        protected string FormatPrice(object price)
+        {
+            decimal amount;
+
+            if (price == null ||
+                !decimal.TryParse(Convert.ToString(price), out amount))
+            {
+                return "Rs. 0.00";
+            }
+
+            NumberFormatInfo nepaliFormat =
+                (NumberFormatInfo)CultureInfo.InvariantCulture.NumberFormat.Clone();
+
+            // Nepali-style digit grouping: 1,23,456.00
+            nepaliFormat.NumberGroupSizes = new int[] { 3, 2 };
+
+            return "Rs. " + amount.ToString("N2", nepaliFormat);
+        }
+
         public string GetImageUrl(object imagePath)
         {
             if (imagePath == null ||
@@ -378,6 +423,282 @@ namespace OnlineShoppingCentreWebForm
 
             return ResolveUrl("~/" + path.TrimStart('/'));
         }
+
+
+        protected void rptProducts_ItemCommand(
+    object source,
+    RepeaterCommandEventArgs e)
+        {
+            if (e.CommandName != "AddToCart" &&
+                e.CommandName != "IncreaseQuantity" &&
+                e.CommandName != "DecreaseQuantity")
+            {
+                return;
+            }
+
+            int productId;
+
+            if (!Int32.TryParse(Convert.ToString(e.CommandArgument), out productId))
+            {
+                ShowCartMessage("Invalid product.", false);
+                return;
+            }
+
+            RegisterAsyncTask(new PageAsyncTask(
+                () => HandleCartQuantityAsync(e.CommandName, productId)
+            ));
+        }
+
+
+        private async Task HandleCartQuantityAsync(string commandName, int productId)
+        {
+            if (CartRepository == null ||
+                UnitOfWork == null ||
+                ProductRepository == null)
+            {
+                throw new InvalidOperationException(
+                    "Cart dependencies have not been injected."
+                );
+            }
+
+            // Require authentication.
+            if (Context.User == null ||
+                !Context.User.Identity.IsAuthenticated)
+            {
+                RedirectToLoginModal();
+                return;
+            }
+
+            string userId = Context.User.Identity.GetUserId();
+
+            if (String.IsNullOrWhiteSpace(userId))
+            {
+                RedirectToLoginModal();
+                return;
+            }
+
+            // Retrieve the product.
+            Product product = await ProductRepository.GetByIdAsync(productId);
+
+            if (product == null)
+            {
+                ShowCartMessage("This product could not be found.", false);
+                return;
+            }
+
+            // Retrieve the user's cart and current product quantity.
+            Cart cart = await CartRepository.GetCartAsync(userId);
+
+            CartItem existingItem = cart.Items.FirstOrDefault(
+                ci => ci.ProductId == productId
+            );
+
+            int currentQuantity = existingItem != null
+                ? existingItem.Quantity
+                : 0;
+
+            // Refresh navbar cart count.
+            SiteMaster siteMaster = this.Master as SiteMaster;
+
+            // ADD OR INCREASE QUANTITY
+            if (commandName == "AddToCart" ||
+                commandName == "IncreaseQuantity")
+            {
+                if (product.Stock <= 0)
+                {
+                    ShowCartMessage(
+                        "Sorry, this product is currently out of stock.",
+                        false
+                    );
+                    return;
+                }
+
+                if (currentQuantity >= product.Stock)
+                {
+                    ShowCartMessage(
+                        "You cannot add more than the available stock.",
+                        false
+                    );
+                    return;
+                }
+
+                await CartRepository.AddToCartAsync(userId, productId, 1);
+
+                await UnitOfWork.SaveChangesAsync();
+                if (siteMaster != null)
+                {
+                    siteMaster.RefreshCartCount();
+                }
+
+                ShowCartMessage(
+                    product.Name + " quantity updated successfully.",
+                    true
+                );
+            }
+
+            // DECREASE QUANTITY
+            else if (commandName == "DecreaseQuantity")
+            {
+                if (existingItem == null)
+                {
+                    ShowCartMessage(
+                        "This product is no longer in your cart.",
+                        false
+                    );
+                    return;
+                }
+
+                await CartRepository.UpdateQuantityAsync(
+                    userId,
+                    productId,
+                    currentQuantity - 1
+                );
+
+                await UnitOfWork.SaveChangesAsync();
+
+                if (siteMaster != null)
+                {
+                    siteMaster.RefreshCartCount();
+                }
+
+                if (currentQuantity == 1)
+                {
+                    ShowCartMessage(
+                        product.Name + " was removed from your cart.",
+                        true
+                    );
+                }
+                else
+                {
+                    ShowCartMessage(
+                        product.Name + " quantity decreased successfully.",
+                        true
+                    );
+                }
+            }
+
+            // Refresh product cards to display the latest cart quantity.
+            await LoadProductsAsync();
+        }
+
+        private async Task AddProductToCartAsync(int productId)
+        {
+            // Ensure dependencies are available.
+            if (CartRepository == null ||
+                UnitOfWork == null ||
+                ProductRepository == null)
+            {
+                throw new InvalidOperationException(
+                    "Cart dependencies have not been injected."
+                );
+            }
+
+            // Redirect guests to the existing login modal.
+            if (Context.User == null ||
+                !Context.User.Identity.IsAuthenticated)
+            {
+                RedirectToLoginModal();
+                return;
+            }
+
+            // Get the authenticated user's Identity ID.
+            string userId = Context.User.Identity.GetUserId();
+
+            if (String.IsNullOrWhiteSpace(userId))
+            {
+                RedirectToLoginModal();
+                return;
+            }
+
+            // Retrieve the product.
+            Product product =
+                await ProductRepository.GetByIdAsync(productId);
+
+            if (product == null)
+            {
+                ShowCartMessage(
+                    "This product could not be found.",
+                    false
+                );
+                return;
+            }
+
+            // Check stock availability.
+            if (product.Stock <= 0)
+            {
+                ShowCartMessage(
+                    "Sorry, this product is currently out of stock.",
+                    false
+                );
+                return;
+            }
+
+            // Retrieve the user's cart.
+            Cart cart = await CartRepository.GetCartAsync(userId);
+
+            // Check whether this product already exists in the cart.
+            CartItem existingItem = cart.Items
+                .FirstOrDefault(ci => ci.ProductId == productId);
+
+            int currentQuantity = existingItem != null
+                ? existingItem.Quantity
+                : 0;
+
+            // Prevent adding more items than available stock.
+            if (currentQuantity + 1 > product.Stock)
+            {
+                ShowCartMessage(
+                    "You cannot add more than the available stock.",
+                    false
+                );
+                return;
+            }
+
+            // Add the product or increase its quantity.
+            await CartRepository.AddToCartAsync(
+                userId,
+                productId,
+                1
+            );
+
+            // Persist changes to the database.
+            await UnitOfWork.SaveChangesAsync();
+
+            ShowCartMessage(
+                product.Name + " was added to your cart successfully.",
+                true
+            );
+        }
+
+        private void RedirectToLoginModal()
+        {
+            // Preserve the current Products page filters and search.
+            var parameters = HttpUtility.ParseQueryString(
+                Request.Url.Query
+            );
+
+            parameters["showLogin"] = "1";
+
+            string redirectUrl =
+                ResolveUrl("~/Products.aspx") +
+                "?" +
+                parameters.ToString();
+
+            Response.Redirect(redirectUrl, false);
+
+            Context.ApplicationInstance.CompleteRequest();
+        }
+
+        private void ShowCartMessage(string message, bool success)
+        {
+            lblCartMessage.Text = HttpUtility.HtmlEncode(message);
+            lblCartMessage.Visible = true;
+
+            lblCartMessage.CssClass = success
+                ? "cart-feedback success"
+                : "cart-feedback error";
+        }
+
     }
 
     public class ProductListItem
@@ -389,5 +710,6 @@ namespace OnlineShoppingCentreWebForm
         public int Stock { get; set; }
         public bool IsFeatured { get; set; }
         public string ImagePath { get; set; }
+        public int CartQuantity { get; set; }
     }
 }
