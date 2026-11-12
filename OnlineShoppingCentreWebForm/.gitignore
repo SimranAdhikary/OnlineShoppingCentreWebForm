@@ -68,3 +68,5 @@ agent-transcripts/
 mcps/
 terminals/
 Content/uploads/
+
+/Web.secrets.config

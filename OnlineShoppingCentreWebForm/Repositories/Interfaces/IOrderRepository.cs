@@ -10,7 +10,11 @@ namespace OnlineShoppingCentreWebForm.Repositories.Interfaces
 {
     public interface IOrderRepository
     {
-        Task<Order> CheckoutAsync(string userId, Address shippingAddress, string baseUrl);
+        Task<Order> CheckoutAsync(
+            string userId,
+            Address shippingAddress,
+            string baseUrl,
+            string paymentMethod = "Cash on Delivery");
         Task<PaginatedList<Order>> GetUserOrdersAsync(string userId, int page, int pageSize);
         Task<Order> GetOrderDetailsAsync(int orderId, string userId);
         Task<PaginatedList<Order>> GetAllOrdersAsync(string status, int page, int pageSize);

@@ -19,10 +19,13 @@
     <link href="<%: ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
     <link href="<%: ResolveUrl("~/Content/Products.css") %>" rel="stylesheet" />
     <link href="<%: ResolveUrl("~/Content/MyCart.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/Content/Checkout.css") %>" rel="stylesheet" />
 
     <link href="<%: ResolveUrl("~/favicon.ico") %>"
         rel="shortcut icon"
         type="image/x-icon" />
+    <link rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
 </head>
 
 <body class="d-flex flex-column min-vh-100">
