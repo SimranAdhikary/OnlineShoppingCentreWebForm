@@ -18,6 +18,7 @@
     <%-- Your custom CSS file --%>
     <link href="<%: ResolveUrl("~/Content/Site.css") %>" rel="stylesheet" />
     <link href="<%: ResolveUrl("~/Content/Products.css") %>" rel="stylesheet" />
+    <link href="<%: ResolveUrl("~/Content/MyCart.css") %>" rel="stylesheet" />
 
     <link href="<%: ResolveUrl("~/favicon.ico") %>"
         rel="shortcut icon"
@@ -269,7 +270,7 @@
 
                                 <li>
                                     <a class="dropdown-item"
-                                       href="<%: ResolveUrl("~/Cart.aspx") %>">
+                                       href="<%: ResolveUrl("~/MyCart.aspx") %>">
                                         My Cart
                                     </a>
                                 </li>
@@ -355,7 +356,7 @@
                     <asp:HyperLink
                         ID="lnkCart"
                         runat="server"
-                        NavigateUrl="~/Cart.aspx"
+                        NavigateUrl="~/MyCart.aspx"
                         CssClass="nav-link shop-icon-link"
                         ToolTip="Shopping Cart">
                 
