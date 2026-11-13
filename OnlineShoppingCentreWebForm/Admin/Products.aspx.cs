@@ -360,6 +360,7 @@ namespace OnlineShoppingCentreWebForm.Admin
             txtPrice.Text = product.Price.ToString(
                 CultureInfo.InvariantCulture);
             txtStock.Text = product.Stock.ToString();
+            chkIsFeatured.Checked = product.IsFeatured;
 
             ddlCategory.ClearSelection();
 
