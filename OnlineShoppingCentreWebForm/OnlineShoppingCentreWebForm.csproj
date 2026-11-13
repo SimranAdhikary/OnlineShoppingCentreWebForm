@@ -204,11 +204,13 @@
     <Content Include="Account\TwoFactorAuthenticationSignIn.aspx" />
     <Content Include="Account\VerifyPhoneNumber.aspx" />
     <Content Include="Admin\Categories.aspx" />
+    <Content Include="Admin\CustomerOrders.aspx" />
     <Content Include="Admin\Default.aspx" />
     <Content Include="Admin\Products.aspx" />
     <Content Include="Admin\Users.aspx" />
     <Content Include="Checkout.aspx" />
     <Content Include="Content\Checkout.css" />
+    <Content Include="Content\CustomerOrders.css" />
     <Content Include="Content\Order.css" />
     <Content Include="MyCart.aspx" />
     <Content Include="Contact.aspx" />
@@ -417,6 +419,13 @@
     </Compile>
     <Compile Include="Admin\Categories.aspx.designer.cs">
       <DependentUpon>Categories.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Admin\CustomerOrders.aspx.cs">
+      <DependentUpon>CustomerOrders.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Admin\CustomerOrders.aspx.designer.cs">
+      <DependentUpon>CustomerOrders.aspx</DependentUpon>
     </Compile>
     <Compile Include="Admin\Default.aspx.cs">
       <DependentUpon>Default.aspx</DependentUpon>

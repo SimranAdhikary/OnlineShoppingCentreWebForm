@@ -651,18 +651,44 @@ namespace OnlineShoppingCentreWebForm.Repositories
                 .FirstOrDefaultAsync(o => o.Id == orderId && o.UserId == userId);
         }
 
-        public async Task<PaginatedList<Order>> GetAllOrdersAsync(string status, int page, int pageSize)
+        public Task<PaginatedList<Order>> GetAllOrdersAsync(
+            string status,
+            int page,
+            int pageSize)
+        {
+            return GetAllOrdersAsync(status, null, page, pageSize);
+        }
+
+        public async Task<PaginatedList<Order>> GetAllOrdersAsync(
+            string status,
+            string customerId,
+            int page,
+            int pageSize)
         {
             var query = _context.Orders
-                .Include("User")
-                .Include("Items")
-                .OrderByDescending(o => o.CreatedAt)
+                .Include(o => o.User)
+                .Include(o => o.Items)
                 .AsQueryable();
 
-            if (!string.IsNullOrEmpty(status))
+            // Filter by order status.
+            if (!string.IsNullOrWhiteSpace(status) &&
+                !status.Equals("All", StringComparison.OrdinalIgnoreCase))
+            {
                 query = query.Where(o => o.Status == status);
+            }
 
-            return await PaginatedList<Order>.CreateAsync(query, page, pageSize);
+            // Filter by customer.
+            if (!string.IsNullOrWhiteSpace(customerId))
+            {
+                query = query.Where(o => o.UserId == customerId);
+            }
+
+            query = query.OrderByDescending(o => o.CreatedAt);
+
+            return await PaginatedList<Order>.CreateAsync(
+                query,
+                page,
+                pageSize);
         }
 
         public async Task<Order> GetOrderByIdAsync(int orderId)

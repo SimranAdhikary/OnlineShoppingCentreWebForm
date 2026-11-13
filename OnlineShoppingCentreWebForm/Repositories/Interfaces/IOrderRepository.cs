@@ -18,6 +18,11 @@ namespace OnlineShoppingCentreWebForm.Repositories.Interfaces
         Task<PaginatedList<Order>> GetUserOrdersAsync(string userId, int page, int pageSize);
         Task<Order> GetOrderDetailsAsync(int orderId, string userId);
         Task<PaginatedList<Order>> GetAllOrdersAsync(string status, int page, int pageSize);
+        Task<PaginatedList<Order>> GetAllOrdersAsync(
+            string status,
+            string customerId,
+            int page,
+            int pageSize);
         Task<Order> GetOrderByIdAsync(int orderId);
         Task UpdateOrderStatusAsync(int orderId, string status);
     }
