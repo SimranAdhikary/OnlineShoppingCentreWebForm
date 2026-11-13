@@ -143,7 +143,7 @@ namespace OnlineShoppingCentreWebForm.Admin
                     OrderId = order.Id,
 
                     OrderReference =
-                        "ORD-" + order.Id.ToString("D6"),
+                        "#" + order.Id.ToString(),
 
                     CustomerName = customerName,
 

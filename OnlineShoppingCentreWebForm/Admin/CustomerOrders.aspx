@@ -179,12 +179,11 @@
                                     <!-- Action -->
                                     <td class="text-end">
                                         <a class="customer-order-view-button"
-                                           href='<%# ResolveUrl("~/Admin/OrderDetails.aspx?orderId=" + Eval("OrderId")) %>'>
+                                           href='<%# ResolveUrl("~/Admin/CustomerOrders/Details/" + Eval("OrderId")) %>'>
                                             View Details
                                             <i class="bi bi-arrow-right"></i>
                                         </a>
                                     </td>
-
                                 </tr>
 
                             </ItemTemplate>
