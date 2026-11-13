@@ -621,3 +621,95 @@
     .dropdown-item:hover {
         background: #f5f6f8;
     }
+
+
+/* =========================================
+   DASHBOARD - ORDER STATUS SUMMARY
+========================================= */
+
+.order-status-summary {
+    height: 100%;
+    padding: 16px 12px;
+    border: 1px solid #eceef1;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.order-status-summary-icon {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    font-size: 16px;
+    margin-bottom: 12px;
+}
+
+.order-status-summary-count {
+    color: #202124;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.order-status-summary-label {
+    color: #858b96;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.status-summary-pending {
+    background: #fff4df;
+    color: #d58a16;
+}
+
+.status-summary-processing {
+    background: #e9efff;
+    color: #3265df;
+}
+
+.status-summary-shipped {
+    background: #f0eaff;
+    color: #7954cf;
+}
+
+.status-summary-delivered {
+    background: #dcf8eb;
+    color: #16a36a;
+}
+
+.status-summary-cancelled {
+    background: #fde8e8;
+    color: #dc3545;
+}
+
+.status-summary-neutral {
+    background: #f0f1f3;
+    color: #626975;
+}
+
+/* =========================================
+   DASHBOARD - SALES CHART
+========================================= */
+
+.sales-chart-container {
+    position: relative;
+    width: 100%;
+    height: 300px;
+    margin-top: 22px;
+}
+
+@media (max-width: 575.98px) {
+    .order-status-summary {
+        padding: 13px 10px;
+    }
+
+    .order-status-summary-count {
+        font-size: 20px;
+    }
+
+    .sales-chart-container {
+        height: 240px;
+    }
+}
