@@ -1,5 +1,10 @@
 ﻿
-<%@ Page Title="Home | Online Shopping Centre" Language="C#" MasterPageFile="~/Site.Master" AutoEventWireup="true" CodeBehind="Default.aspx.cs" Inherits="OnlineShoppingCentreWebForm._Default" %>
+<%@ Page Title="Home | Online Shopping Centre" Language="C#"
+    MasterPageFile="~/Site.Master"
+    AutoEventWireup="true"
+    Async="true"
+    CodeBehind="Default.aspx.cs"
+    Inherits="OnlineShoppingCentreWebForm._Default" %>
 
 <asp:Content ID="BodyContent" ContentPlaceHolderID="MainContent" runat="server">
 
@@ -23,7 +28,7 @@
                 </p>
 
                 <div class="hero-buttons">
-                    <a href="Catalog.aspx" class="shop-btn">
+                    <a href="Products.aspx" class="shop-btn">
                         Shop Now <span>&rarr;</span>
                     </a>
 
@@ -56,8 +61,9 @@
         </section>
 
 
-        <!-- CATEGORIES SECTION -->
+       <!-- CATEGORIES SECTION -->
         <section class="categories-section">
+        
             <div class="section-heading">
                 <div>
                     <span class="section-label">EXPLORE OUR STORE</span>
@@ -65,149 +71,145 @@
                     <p>Find products that match your everyday needs.</p>
                 </div>
             </div>
-
+        
             <div class="category-grid">
-
-                <a href="Catalog.aspx?category=Electronics" class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1498049794561-7780e7231661?w=500"
-                             alt="Electronics" />
-                    </div>
-                    <h3>Electronics</h3>
-                    <span>Explore Collection &rarr;</span>
-                </a>
-
-                <a href="Catalog.aspx?category=Fashion" class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=500"
-                             alt="Fashion" />
-                    </div>
-                    <h3>Fashion</h3>
-                    <span>Explore Collection &rarr;</span>
-                </a>
-
-                <a href="Catalog.aspx?category=Home" class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=500"
-                             alt="Home and Living" />
-                    </div>
-                    <h3>Home & Living</h3>
-                    <span>Explore Collection &rarr;</span>
-                </a>
-
-                <a href="Catalog.aspx?category=Accessories" class="category-card">
-                    <div class="category-image">
-                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=500"
-                             alt="Accessories" />
-                    </div>
-                    <h3>Accessories</h3>
-                    <span>Explore Collection &rarr;</span>
-                </a>
-
+        
+                <asp:Repeater ID="rptCategories" runat="server">
+                    <ItemTemplate>
+        
+                        <a href='<%# GetCategoryUrl(Eval("Id")) %>'
+                           class="category-card">
+        
+                            <div class="category-image">
+        
+                                <asp:Image
+                                    ID="imgCategory"
+                                    runat="server"
+                                    ImageUrl='<%# GetImageUrl(Eval("ImagePath")) %>'
+                                    AlternateText='<%# Eval("Name") %>'
+                                    Visible='<%# !string.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>' />
+        
+                                <asp:Panel
+                                    ID="pnlCategoryImagePlaceholder"
+                                    runat="server"
+                                    Visible='<%# string.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>'
+                                    CssClass="category-image-placeholder">
+        
+                                    <i class="bi bi-image"></i>
+        
+                                </asp:Panel>
+        
+                            </div>
+        
+                            <h3><%#: Eval("Name") %></h3>
+        
+                            <span>Explore Collection &rarr;</span>
+        
+                        </a>
+        
+                    </ItemTemplate>
+                </asp:Repeater>
+        
             </div>
+        
+            <asp:Panel ID="pnlNoCategories" runat="server"
+                CssClass="no-products" Visible="false">
+        
+                No categories are available at the moment.
+        
+            </asp:Panel>
+        
         </section>
-
 
         <!-- FEATURED PRODUCTS -->
         <section class="featured-section" id="featured">
-
+        
             <div class="section-heading featured-heading">
+        
                 <div>
                     <span class="section-label">OUR COLLECTION</span>
                     <h2>Featured Products</h2>
                     <p>Discover some of our popular products.</p>
                 </div>
-
+        
                 <a href="Catalog.aspx" class="view-all">
                     View All Products &rarr;
                 </a>
+        
             </div>
-
-            <!-- Product search and category filters -->
-            <div class="product-tools">
-                <input type="text"
-                       id="productSearch"
-                       placeholder="Search products..."
-                       onkeyup="filterProducts()" />
-
-                <div class="filter-buttons">
-                    <button type="button" class="filter-btn active"
-                            onclick="filterCategory('all', this)">All</button>
-
-                    <button type="button" class="filter-btn"
-                            onclick="filterCategory('electronics', this)">Electronics</button>
-
-                    <button type="button" class="filter-btn"
-                            onclick="filterCategory('fashion', this)">Fashion</button>
-
-                    <button type="button" class="filter-btn"
-                            onclick="filterCategory('home', this)">Home</button>
-                </div>
-            </div>
-
+        
+            <!-- Database-driven products -->
             <div class="product-grid" id="productGrid">
-
-                <div class="product-card" data-category="electronics">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600"
-                             alt="Headphones" />
-                        <span class="product-badge">Popular</span>
-                    </div>
-                    <div class="product-info">
-                        <small>Electronics</small>
-                        <h3>Wireless Headphones</h3>
-                        <p class="product-price">Explore our latest collection</p>
-                        <a href="Catalog.aspx" class="product-link">View Details &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="product-card" data-category="fashion">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"
-                             alt="Casual T-shirt" />
-                        <span class="product-badge">Trending</span>
-                    </div>
-                    <div class="product-info">
-                        <small>Fashion</small>
-                        <h3>Casual T-Shirt</h3>
-                        <p class="product-price">Explore our latest collection</p>
-                        <a href="Catalog.aspx" class="product-link">View Details &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="product-card" data-category="home">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1507473885765-e6ed057f782c?w=600"
-                             alt="Modern table lamp" />
-                        <span class="product-badge">Featured</span>
-                    </div>
-                    <div class="product-info">
-                        <small>Home & Living</small>
-                        <h3>Modern Table Lamp</h3>
-                        <p class="product-price">Explore our latest collection</p>
-                        <a href="Catalog.aspx" class="product-link">View Details &rarr;</a>
-                    </div>
-                </div>
-
-                <div class="product-card" data-category="electronics">
-                    <div class="product-image">
-                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600"
-                             alt="Wrist watch" />
-                    </div>
-                    <div class="product-info">
-                        <small>Electronics</small>
-                        <h3>Classic Wrist Watch</h3>
-                        <p class="product-price">Explore our latest collection</p>
-                        <a href="Catalog.aspx" class="product-link">View Details &rarr;</a>
-                    </div>
-                </div>
-
+        
+                <asp:Repeater ID="rptFeaturedProducts" runat="server">
+        
+                    <ItemTemplate>
+        
+                        <div class="product-card"
+                             data-category='<%#: Eval("CategoryFilterKey") %>'>
+                                <span class="featured-label">
+                                    <i class="bi bi-star-fill"></i> Featured
+                                </span>
+        
+                            <div class="product-image">
+        
+                                <asp:Image
+                                    ID="imgProduct"
+                                    runat="server"
+                                    ImageUrl='<%# GetImageUrl(Eval("ImagePath")) %>'
+                                    AlternateText='<%# Eval("Name") %>'
+                                    Visible='<%# !string.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>' />
+        
+                                <asp:Panel
+                                    ID="pnlProductImagePlaceholder"
+                                    runat="server"
+                                    Visible='<%# string.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>'
+                                    CssClass="product-image-placeholder">
+        
+                                    <i class="bi bi-image"></i>
+        
+                                </asp:Panel>
+        
+                            </div>
+        
+                            <div class="product-info">
+        
+                                <small><%#: Eval("CategoryName") %></small>
+        
+                                <h3><%#: Eval("Name") %></h3>
+        
+                                <p class="product-price">
+                                    <%#: Eval("PriceText") %>
+                                </p>
+        
+                                <a href='<%# GetProductUrl(Eval("Id")) %>'
+                                   class="product-link">
+        
+                                    View Details &rarr;
+        
+                                </a>
+        
+                            </div>
+        
+                        </div>
+        
+                    </ItemTemplate>
+        
+                </asp:Repeater>
+        
             </div>
-
+        
+            <asp:Panel ID="pnlNoProducts" runat="server"
+                CssClass="no-products" Visible="false">
+        
+                No products are available at the moment.
+        
+            </asp:Panel>
+        
             <p id="noProducts" class="no-products" style="display:none;">
                 No matching products found.
             </p>
-
+        
         </section>
 
 
@@ -257,65 +259,10 @@
                 <p>Explore our collection and discover something you love.</p>
             </div>
 
-            <a href="Catalog.aspx" class="cta-button">
+            <a href="Products.aspx" class="cta-button">
                 Browse Products &rarr;
             </a>
         </section>
 
     </main>
-
-    <!-- PRODUCT FILTER JAVASCRIPT -->
-    <script type="text/javascript">
-
-
-
-
-        var selectedCategory = "all";
-
-        function filterProducts() {
-
-            var search = document.getElementById("productSearch")
-                .value.toLowerCase();
-
-            var products = document.querySelectorAll(".product-card");
-            var visibleCount = 0;
-
-            products.forEach(function (product) {
-
-                var name = product.querySelector("h3").textContent.toLowerCase();
-                var category = product.getAttribute("data-category");
-
-                var matchesSearch = name.includes(search);
-                var matchesCategory =
-                    selectedCategory === "all" ||
-                    selectedCategory === category;
-
-                if (matchesSearch && matchesCategory) {
-                    product.style.display = "";
-                    visibleCount++;
-                } else {
-                    product.style.display = "none";
-                }
-
-            });
-
-            document.getElementById("noProducts").style.display =
-                visibleCount === 0 ? "block" : "none";
-        }
-
-        function filterCategory(category, button) {
-
-            selectedCategory = category;
-
-            document.querySelectorAll(".filter-btn").forEach(function (btn) {
-                btn.classList.remove("active");
-            });
-
-            button.classList.add("active");
-
-            filterProducts();
-        }
-
-    </script>
-
 </asp:Content>
