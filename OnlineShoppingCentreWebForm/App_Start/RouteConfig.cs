@@ -16,6 +16,12 @@ namespace OnlineShoppingCentreWebForm
                 "~/MyOrderDetails.aspx"
             );
 
+            routes.MapPageRoute(
+                "ProductDetails",
+                "Products/Details/{productId}",
+                "~/ProductDetails.aspx"
+            );
+
             var settings = new FriendlyUrlSettings();
             settings.AutoRedirectMode = RedirectMode.Permanent;
             routes.EnableFriendlyUrls(settings);

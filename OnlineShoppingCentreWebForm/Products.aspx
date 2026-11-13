@@ -102,51 +102,55 @@
                 
                             <!-- Product image -->
                             <div class="product-card-image">
+                                <a href='<%# ResolveUrl("~/Products/Details/" + Eval("Id")) %>'
+                                    class="product-card-image-link"
+                                    aria-label='<%# "View " + Convert.ToString(Eval("Name")) %>'>
                 
-                                <asp:PlaceHolder
-                                    runat="server"
-                                    Visible='<%# !String.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>'>
-                
-                                    <img
-                                        src='<%# GetImageUrl(Eval("ImagePath")) %>'
-                                        alt='<%#: Eval("Name") %>'
-                                        onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
-                
-                                    <div class="product-image-placeholder">
-                                        No image available
-                                    </div>
-                
-                                </asp:PlaceHolder>
-                
-                                <asp:PlaceHolder
-                                    runat="server"
-                                    Visible='<%# String.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>'>
-                
-                                    <div class="product-image-placeholder" style="display:flex;">
-                                        No image available
-                                    </div>
-                
-                                </asp:PlaceHolder>
-                
-                                <div class="shop-product-badges">
-                                
-                                    <asp:PlaceHolder ID="phFeaturedBadge"
+                                    <asp:PlaceHolder
                                         runat="server"
-                                        Visible='<%# Convert.ToBoolean(Eval("IsFeatured")) %>'>
-                                        <span class="shop-product-badge shop-featured-badge">
-                                            Featured
-                                        </span>
+                                        Visible='<%# !String.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>'>
+                
+                                        <img
+                                            src='<%# GetImageUrl(Eval("ImagePath")) %>'
+                                            alt='<%#: Eval("Name") %>'
+                                            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                
+                                        <div class="product-image-placeholder">
+                                            No image available
+                                        </div>
+                
                                     </asp:PlaceHolder>
-                                
-                                    <asp:PlaceHolder ID="phOutOfStockBadge"
+                
+                                    <asp:PlaceHolder
                                         runat="server"
-                                        Visible='<%# Convert.ToInt32(Eval("Stock")) <= 0 %>'>
-                                        <span class="shop-product-badge shop-out-of-stock-badge">
-                                            Out of stock
-                                        </span>
+                                        Visible='<%# String.IsNullOrWhiteSpace(Convert.ToString(Eval("ImagePath"))) %>'>
+                
+                                        <div class="product-image-placeholder" style="display:flex;">
+                                            No image available
+                                        </div>
+                
                                     </asp:PlaceHolder>
-                                
-                                </div>
+                
+                                    <div class="shop-product-badges">
+                                    
+                                        <asp:PlaceHolder ID="phFeaturedBadge"
+                                            runat="server"
+                                            Visible='<%# Convert.ToBoolean(Eval("IsFeatured")) %>'>
+                                            <span class="shop-product-badge shop-featured-badge">
+                                                Featured
+                                            </span>
+                                        </asp:PlaceHolder>
+                                    
+                                        <asp:PlaceHolder ID="phOutOfStockBadge"
+                                            runat="server"
+                                            Visible='<%# Convert.ToInt32(Eval("Stock")) <= 0 %>'>
+                                            <span class="shop-product-badge shop-out-of-stock-badge">
+                                                Out of stock
+                                            </span>
+                                        </asp:PlaceHolder>
+                                    
+                                    </div>
+                                </a>
                 
                             </div>
                 
@@ -162,7 +166,10 @@
                                 <div class="product-card-main">
                 
                                     <h3 class="product-card-title">
-                                        <%#: Eval("Name") %>
+                                        <a href='<%# ResolveUrl("~/Products/Details/" + Eval("Id")) %>'
+                                           class="product-card-title-link">
+                                            <%#: Eval("Name") %>
+                                        </a>
                                     </h3>
                 
                                     <span class="product-card-price">
