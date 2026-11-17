@@ -22,6 +22,7 @@ namespace OnlineShoppingCentreWebForm
         public IRepository<Product> ProductRepository { get; set; }
         public IRepository<Category> CategoryRepository { get; set; }
         public IRepository<FileEntity> FileRepository { get; set; }
+        public IRepository<ProductRating> ProductRatingRepository { get; set; }
         public ICartRepository CartRepository { get; set; }
         public IUnitOfWork UnitOfWork { get; set; }
 
@@ -168,6 +169,26 @@ namespace OnlineShoppingCentreWebForm
                 .Select(p => p.Id)
                 .ToList();
 
+            // Retrieve rating summaries for products on this page.
+            var ratingSummaries = await ProductRatingRepository
+                .GetAll()
+                .AsNoTracking()
+                .Where(r => productIds.Contains(r.ProductId))
+                .GroupBy(r => r.ProductId)
+                .Select(g => new
+                {
+                    ProductId = g.Key,
+                    TotalRatings = g.Count(),
+                    AverageRating = g.Average(r => (double?)r.Rating) ?? 0
+                })
+                .ToListAsync();
+
+            // Create a lookup for quick access to each product's ratings.
+            var ratingLookup = ratingSummaries.ToDictionary(
+                r => r.ProductId,
+                r => r
+            );
+
             // Retrieve images for products on this page.
             var productImages = await FileRepository
                 .GetAll()
@@ -219,6 +240,16 @@ namespace OnlineShoppingCentreWebForm
                 int cartQuantity = 0;
                 cartQuantities.TryGetValue(p.Id, out cartQuantity);
 
+                // Get rating information for this product.
+                int totalRatings = 0;
+                double averageRating = 0;
+
+                if (ratingLookup.TryGetValue(p.Id, out var rating))
+                {
+                    totalRatings = rating.TotalRatings;
+                    averageRating = rating.AverageRating;
+                }
+
                 return new ProductListItem
                 {
                     Id = p.Id,
@@ -230,7 +261,11 @@ namespace OnlineShoppingCentreWebForm
                     Stock = p.Stock,
                     IsFeatured = p.IsFeatured,
                     ImagePath = imagePath,
-                    CartQuantity = cartQuantity
+                    CartQuantity = cartQuantity,
+
+                    // Product rating information.
+                    AverageRating = averageRating,
+                    TotalRatings = totalRatings
                 };
             }).ToList();
 
@@ -390,6 +425,42 @@ namespace OnlineShoppingCentreWebForm
             nepaliFormat.NumberGroupSizes = new int[] { 3, 2 };
 
             return "Rs. " + amount.ToString("N2", nepaliFormat);
+        }
+
+        protected string GetProductRatingHtml(
+             object averageRating,
+             object totalRatings)
+        {
+            double average = Convert.ToDouble(averageRating);
+            int count = Convert.ToInt32(totalRatings);
+
+            int filledStars = count > 0
+                ? (int)Math.Round(
+                    average,
+                    MidpointRounding.AwayFromZero
+                  )
+                : 0;
+
+            string stars = String.Concat(
+                Enumerable.Range(1, 5).Select(i =>
+                    i <= filledStars
+                        ? "<i class='bi bi-star-fill'></i>"
+                        : "<i class='bi bi-star'></i>"
+                )
+            );
+
+            return
+                "<div class='product-card-rating-stars'>" +
+                    stars +
+                "</div>" +
+                "<span class='product-card-rating-value'>" +
+                    average.ToString("0.0", CultureInfo.InvariantCulture) +
+                "</span>" +
+                "<span class='product-card-rating-count'>" +
+                    "(" + count + " " +
+                    (count == 1 ? "rating" : "ratings") +
+                    ")" +
+                "</span>";
         }
 
         public string GetImageUrl(object imagePath)
@@ -711,5 +782,7 @@ namespace OnlineShoppingCentreWebForm
         public bool IsFeatured { get; set; }
         public string ImagePath { get; set; }
         public int CartQuantity { get; set; }
+        public double AverageRating { get; set; }
+        public int TotalRatings { get; set; }
     }
 }

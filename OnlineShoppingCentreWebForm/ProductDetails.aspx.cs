@@ -11,6 +11,7 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Web;
 using System.Web.UI;
+using System.Web.UI.WebControls;
 
 namespace OnlineShoppingCentreWebForm
 {
@@ -20,6 +21,7 @@ namespace OnlineShoppingCentreWebForm
         public IFileRepository FileRepository { get; set; }
         public ICartRepository CartRepository { get; set; }
         public IUnitOfWork UnitOfWork { get; set; }
+        public IRepository<ProductRating> ProductRatingRepository { get; set; }
 
         private int CurrentProductId
         {
@@ -78,6 +80,8 @@ namespace OnlineShoppingCentreWebForm
                 await BindProductImagesAsync(product);
 
                 await BindCartInformationAsync(product);
+
+                await BindProductRatingAsync(product.Id);
             }
             catch (Exception ex)
             {
@@ -232,6 +236,189 @@ namespace OnlineShoppingCentreWebForm
                 cartQuantity < product.Stock
                     ? "product-details-quantity-button"
                     : "product-details-quantity-button disabled";
+        }
+
+
+        private async Task BindProductRatingAsync(int productId)
+        {
+            // Get all ratings for this product.
+            var productRatings = ProductRatingRepository.GetAll()
+                .Where(r => r.ProductId == productId);
+
+            int totalRatings = await productRatings.CountAsync();
+
+            double averageRating = 0;
+
+            if (totalRatings > 0)
+            {
+                averageRating = await productRatings
+                    .AverageAsync(r => (double?)r.Rating) ?? 0;
+            }
+
+            // Display the overall rating to everyone,
+            // including guest users.
+            int filledStars = totalRatings > 0
+                ? (int)Math.Round(
+                    averageRating,
+                    MidpointRounding.AwayFromZero)
+                : 0;
+
+            string stars = String.Concat(
+                Enumerable.Range(1, 5)
+                    .Select(i => i <= filledStars
+                        ? "<i class='bi bi-star-fill'></i>"
+                        : "<i class='bi bi-star'></i>")
+            );
+
+            litOverallRating.Text =
+                "<div class='product-overall-rating-stars'>" +
+                stars +
+                "</div>" +
+                "<span class='product-overall-rating-value'>" +
+                averageRating.ToString("0.0") +
+                "/5</span>" +
+                "<span class='product-overall-rating-count'>" +
+                "(" + totalRatings + " " +
+                (totalRatings == 1 ? "rating" : "ratings") + ")" +
+                "</span>";
+
+            // Only logged-in users can submit ratings.
+            pnlProductRating.Visible =
+                Context.User.Identity.IsAuthenticated;
+
+            if (!pnlProductRating.Visible)
+                return;
+
+            string userId = User.Identity.GetUserId();
+
+            // Find the current user's existing rating.
+            ProductRating existingRating =
+                await productRatings.FirstOrDefaultAsync(
+                    r => r.UserId == userId);
+
+            int userRating = existingRating != null
+                ? existingRating.Rating
+                : 0;
+
+            // Update the star appearance.
+            UpdateRatingStars(userRating);
+        }
+
+        private void UpdateRatingStars(int rating)
+        {
+            btnRating1.CssClass = GetRatingStarCssClass(1, rating);
+            btnRating2.CssClass = GetRatingStarCssClass(2, rating);
+            btnRating3.CssClass = GetRatingStarCssClass(3, rating);
+            btnRating4.CssClass = GetRatingStarCssClass(4, rating);
+            btnRating5.CssClass = GetRatingStarCssClass(5, rating);
+
+            litRatingStar1.Text = GetRatingStarIcon(1, rating);
+            litRatingStar2.Text = GetRatingStarIcon(2, rating);
+            litRatingStar3.Text = GetRatingStarIcon(3, rating);
+            litRatingStar4.Text = GetRatingStarIcon(4, rating);
+            litRatingStar5.Text = GetRatingStarIcon(5, rating);
+        }
+
+        private string GetRatingStarIcon(int star, int rating)
+        {
+            return star <= rating
+                ? "<i class='bi bi-star-fill'></i>"
+                : "<i class='bi bi-star'></i>";
+        }
+
+        private string GetRatingStarCssClass(int star, int rating)
+        {
+            return star <= rating
+                ? "product-rating-star active"
+                : "product-rating-star";
+        }
+
+
+        protected async void btnRateProduct_Click(object sender, EventArgs e)
+        {
+            // Guests cannot submit ratings.
+            if (!Context.User.Identity.IsAuthenticated)
+            {
+                pnlProductRating.Visible = false;
+                return;
+            }
+
+            int productId = CurrentProductId;
+
+            if (productId <= 0)
+                return;
+
+            LinkButton clickedButton = sender as LinkButton;
+
+            int rating;
+
+            if (clickedButton == null ||
+                !int.TryParse(clickedButton.CommandArgument, out rating) ||
+                rating < 1 ||
+                rating > 5)
+            {
+                ShowRatingFeedback("Please select a valid rating.");
+                return;
+            }
+
+            try
+            {
+                string userId = User.Identity.GetUserId();
+
+                // Check whether the user has already rated this product.
+                ProductRating existingRating =
+                    await ProductRatingRepository.GetAll()
+                        .FirstOrDefaultAsync(r =>
+                            r.ProductId == productId &&
+                            r.UserId == userId);
+
+                if (existingRating == null)
+                {
+                    // Create a new rating.
+                    var productRating = new ProductRating
+                    {
+                        ProductId = productId,
+                        UserId = userId,
+                        Rating = rating,
+                        CreatedAt = DateTime.UtcNow,
+                        UpdatedAt = DateTime.UtcNow
+                    };
+
+                    await ProductRatingRepository.AddAsync(productRating);
+                }
+                else
+                {
+                    // Update the user's existing rating.
+                    existingRating.Rating = rating;
+                    existingRating.UpdatedAt = DateTime.UtcNow;
+
+                    ProductRatingRepository.Update(existingRating);
+                }
+
+                await UnitOfWork.SaveChangesAsync();
+
+                ShowRatingFeedback(
+                    "Thank you! Your rating has been saved.");
+
+                // Refresh the overall rating and selected stars.
+                await BindProductRatingAsync(productId);
+            }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Trace.TraceError(
+                    "Error saving product rating for product {0}: {1}",
+                    productId,
+                    ex.ToString());
+
+                ShowRatingFeedback(
+                    "Something went wrong while saving your rating. Please try again.");
+            }
+        }
+
+        private void ShowRatingFeedback(string message)
+        {
+            lblRatingFeedback.Text = Server.HtmlEncode(message);
+            lblRatingFeedback.Visible = true;
         }
 
         protected async void btnAddToCart_Click(object sender, EventArgs e)

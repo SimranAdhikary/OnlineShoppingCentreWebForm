@@ -15,7 +15,7 @@
 
         <asp:Panel ID="pnlNotFound" runat="server"
             CssClass="product-details-not-found" Visible="false">
-
+            product-details-title
             <div class="product-details-empty-icon">
                 <i class="bi bi-box-seam"></i>
             </div>
@@ -150,6 +150,11 @@
                     <h1 class="product-details-title">
                         <asp:Literal ID="litProductName" runat="server" />
                     </h1>
+                    <!-- Overall product rating -->
+                    <div class="product-overall-rating">
+                        <asp:Literal ID="litOverallRating"
+                            runat="server" />
+                    </div>
 
                     <div class="product-details-price">
                         <asp:Literal ID="litProductPrice" runat="server" />
@@ -268,6 +273,89 @@
                 </div>
 
             </div>
+
+            <!-- =====================================
+                 PRODUCT RATING SECTION
+            ====================================== -->
+            
+            <asp:Panel ID="pnlProductRating"
+                runat="server"
+                CssClass="product-rating-section"
+                Visible="false">
+            
+                <div class="product-rating-divider"></div>
+            
+                <div class="product-rating-content">
+            
+                    <h3 class="product-rating-title">
+                        Add your rating for the product
+                    </h3>
+            
+                    <p class="product-rating-description">
+                        How would you rate this product?
+                    </p>
+            
+                    <div class="product-rating-stars">
+                        <asp:LinkButton ID="btnRating1"
+                            runat="server"
+                            CommandArgument="1"
+                            CssClass="product-rating-star"
+                            OnClick="btnRateProduct_Click"
+                            CausesValidation="false"
+                            ToolTip="1 Star">
+                            <asp:Literal ID="litRatingStar1" runat="server" />
+                        </asp:LinkButton>
+            
+                        <asp:LinkButton ID="btnRating2"
+                            runat="server"
+                            CommandArgument="2"
+                            CssClass="product-rating-star"
+                            OnClick="btnRateProduct_Click"
+                            CausesValidation="false"
+                            ToolTip="2 Stars">
+                            <asp:Literal ID="litRatingStar2" runat="server" />
+                        </asp:LinkButton>
+            
+                        <asp:LinkButton ID="btnRating3"
+                            runat="server"
+                            CommandArgument="3"
+                            CssClass="product-rating-star"
+                            OnClick="btnRateProduct_Click"
+                            CausesValidation="false"
+                            ToolTip="3 Stars">
+                            <asp:Literal ID="litRatingStar3" runat="server" />
+                        </asp:LinkButton>
+            
+                        <asp:LinkButton ID="btnRating4"
+                            runat="server"
+                            CommandArgument="4"
+                            CssClass="product-rating-star"
+                            OnClick="btnRateProduct_Click"
+                            CausesValidation="false"
+                            ToolTip="4 Stars">
+                            <asp:Literal ID="litRatingStar4" runat="server" />
+                        </asp:LinkButton>
+            
+                        <asp:LinkButton ID="btnRating5"
+                            runat="server"
+                            CommandArgument="5"
+                            CssClass="product-rating-star"
+                            OnClick="btnRateProduct_Click"
+                            CausesValidation="false"
+                            ToolTip="5 Stars">
+                            <asp:Literal ID="litRatingStar5" runat="server" />
+                        </asp:LinkButton>
+            
+                    </div>
+            
+                    <asp:Label ID="lblRatingFeedback"
+                        runat="server"
+                        Visible="false"
+                        CssClass="product-rating-feedback" />
+            
+                </div>
+            
+            </asp:Panel>
 
         </asp:Panel>
 

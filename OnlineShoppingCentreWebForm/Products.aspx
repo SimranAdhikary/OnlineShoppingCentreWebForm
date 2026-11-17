@@ -177,6 +177,13 @@
                                     </span>
                 
                                 </div>
+                                <!-- Product Rating -->
+                                <div class="product-card-rating">
+                                    <%# GetProductRatingHtml(
+                                        Eval("AverageRating"),
+                                        Eval("TotalRatings")
+                                    ) %>
+                                </div>
                 
                                 <!-- Add to Cart -->
                                 <div class="product-card-footer">

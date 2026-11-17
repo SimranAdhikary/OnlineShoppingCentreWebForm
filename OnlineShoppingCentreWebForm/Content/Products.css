@@ -1235,3 +1235,262 @@
         height: 320px;
     }
 }
+
+
+/* =========================================
+   PRODUCT DETAILS - OVERALL RATING
+========================================= */
+
+.product-overall-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+    margin-bottom: 18px;
+}
+
+.product-overall-rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    color: #f5a623;
+    font-size: 16px;
+}
+
+.product-overall-rating-value {
+    color: #110b47;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.product-overall-rating-count {
+    color: #77758a;
+    font-size: 13px;
+    font-weight: 400;
+}
+
+
+/* =========================================
+   PRODUCT DETAILS - CUSTOMER RATING
+========================================= */
+
+.product-rating-section {
+    width: 100%;
+    margin-top: 55px;
+}
+
+.product-rating-divider {
+    width: 100%;
+    height: 1px;
+    margin-bottom: 35px;
+    background: #e9eaf1;
+}
+
+.product-rating-content {
+    padding: 5px 0 15px;
+}
+
+.product-rating-title {
+    margin: 0 0 10px;
+    color: #110b47;
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.product-rating-description {
+    margin: 0 0 20px;
+    color: #77758a;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Rating stars */
+
+.product-rating-stars {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.product-rating-star {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #c9c8d3;
+    font-size: 30px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: color .2s ease, transform .2s ease;
+}
+
+    .product-rating-star:hover,
+    .product-rating-star.active {
+        color: #f5a623;
+        text-decoration: none;
+    }
+
+    .product-rating-star:hover {
+        transform: scale(1.12);
+    }
+
+    .product-rating-star:focus,
+    .product-rating-star:active {
+        outline: none;
+        text-decoration: none;
+    }
+
+    .product-rating-star i {
+        pointer-events: none;
+    }
+
+/* Rating feedback */
+
+.product-rating-feedback {
+    display: block;
+    margin-top: 18px;
+    padding: 11px 14px;
+    border: 1px solid #cdebd8;
+    border-radius: 7px;
+    background: #effaf3;
+    color: #16834a;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   PRODUCT RATING - RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .product-overall-rating {
+        gap: 7px;
+        margin-top: 10px;
+        margin-bottom: 15px;
+    }
+
+    .product-overall-rating-stars {
+        font-size: 15px;
+    }
+
+    .product-rating-section {
+        margin-top: 38px;
+    }
+
+    .product-rating-divider {
+        margin-bottom: 25px;
+    }
+
+    .product-rating-title {
+        font-size: 20px;
+    }
+
+    .product-rating-description {
+        font-size: 13px;
+    }
+
+    .product-rating-stars {
+        gap: 8px;
+    }
+
+    .product-rating-star {
+        width: 35px;
+        height: 35px;
+        font-size: 27px;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .product-rating-section {
+        margin-top: 30px;
+    }
+
+    .product-rating-title {
+        font-size: 18px;
+    }
+
+    .product-rating-stars {
+        gap: 6px;
+    }
+
+    .product-rating-star {
+        width: 32px;
+        height: 32px;
+        font-size: 25px;
+    }
+}
+
+/* Overall product rating stars */
+.product-overall-rating-stars,
+.product-overall-rating-stars i {
+    color: #f5a623 !important;
+}
+
+
+/* =========================================
+   PRODUCT CARD - STAR RATINGS
+========================================= */
+
+.product-card-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    min-height: 18px;
+}
+
+.product-card-rating-stars {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    color: #f5a623;
+    font-size: 13px;
+}
+
+    .product-card-rating-stars i {
+        color: #f5a623 !important;
+    }
+
+.product-card-rating-value {
+    color: #110b47;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.product-card-rating-count {
+    color: #77758a;
+    font-size: 11px;
+    font-weight: 400;
+}
+
+/* Mobile */
+@media (max-width: 767px) {
+
+    .product-card-rating {
+        gap: 4px;
+    }
+
+    .product-card-rating-stars {
+        font-size: 11px;
+    }
+
+    .product-card-rating-value {
+        font-size: 11px;
+    }
+
+    .product-card-rating-count {
+        font-size: 10px;
+    }
+}

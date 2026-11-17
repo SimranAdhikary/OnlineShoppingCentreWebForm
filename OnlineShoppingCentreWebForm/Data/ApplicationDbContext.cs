@@ -32,6 +32,9 @@ namespace OnlineShoppingCentreWebForm.Data
 
         public DbSet<FileEntity> Files { get; set; }
 
+        // Product ratings
+        public DbSet<ProductRating> ProductRatings { get; set; }
+
         public static ApplicationDbContext Create()
         {
             return new ApplicationDbContext();
@@ -67,7 +70,27 @@ namespace OnlineShoppingCentreWebForm.Data
                 .Ignore(p => p.Files);
 
             modelBuilder.Entity<Category>()
-                .Ignore(p => p.Files);
+                .Ignore(c => c.Files);
+
+            // Product - ProductRating relationship
+            modelBuilder.Entity<ProductRating>()
+                .HasRequired(r => r.Product)
+                .WithMany()
+                .HasForeignKey(r => r.ProductId)
+                .WillCascadeOnDelete(false);
+
+            // User - ProductRating relationship
+            modelBuilder.Entity<ProductRating>()
+                .HasRequired(r => r.User)
+                .WithMany()
+                .HasForeignKey(r => r.UserId)
+                .WillCascadeOnDelete(false);
+
+            // Prevent duplicate ratings by the same user
+            // for the same product.
+            modelBuilder.Entity<ProductRating>()
+                .HasIndex(r => new { r.ProductId, r.UserId })
+                .IsUnique();
         }
     }
 }
