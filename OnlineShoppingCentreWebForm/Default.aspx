@@ -132,7 +132,7 @@
                     <p>Discover some of our popular products.</p>
                 </div>
         
-                <a href="Catalog.aspx" class="view-all">
+                <a href="Products.aspx" class="view-all">
                     View All Products &rarr;
                 </a>
         

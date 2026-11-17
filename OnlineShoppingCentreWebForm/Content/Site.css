@@ -360,6 +360,7 @@ footer {
     display: flex;
     justify-content: flex-end;
     flex: 1;
+    align-items: center;
 }
 
     .shop-info-about a {
