@@ -1,6 +1,7 @@
 ﻿
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
+using OnlineShoppingCentreWebForm.Account;
 using OnlineShoppingCentreWebForm.Models;
 using OnlineShoppingCentreWebForm.Repositories;
 using OnlineShoppingCentreWebForm.Repositories.Interfaces;
@@ -350,14 +351,32 @@ namespace OnlineShoppingCentreWebForm
 
             if (result.Succeeded)
             {
-                // Sign in the newly registered user.
-                signInManager.SignIn(user, false, false);
+                // Assign the default User role.
+                IdentityResult roleResult = userManager.AddToRole(user.Id, "User");
 
-                // Reload the current page to update the navigation bar.
-                Response.Redirect(Request.RawUrl, false);
-                Context.ApplicationInstance.CompleteRequest();
+                if (roleResult.Succeeded)
+                {
+                    // Sign in the newly registered user.
+                    signInManager.SignIn(user, false, false);
 
-                return;
+                    // Reload the current page to update the navigation bar.
+                    Response.Redirect(Request.RawUrl, false);
+                    Context.ApplicationInstance.CompleteRequest();
+
+                    return;
+                } else
+                {
+                    // Remove the newly created account if role assignment fails.
+                    userManager.Delete(user);
+                    lblRegisterError.Text = Server.HtmlEncode(
+                        string.Join(" ", roleResult.Errors)
+                    );
+
+                    lblRegisterError.Visible = true;
+
+                    ShowGuestAccountModal("register");
+                    return;
+                }
             }
 
             // Display Identity errors, such as an existing email

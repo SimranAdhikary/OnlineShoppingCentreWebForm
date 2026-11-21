@@ -30,7 +30,7 @@ namespace OnlineShoppingCentreWebForm.Account
                 Email = Email.Text.Trim(),
 
                 FirstName = FirstName.Text.Trim(),
-                LastName = LastName.Text.Trim()
+                LastName = LastName.Text.Trim(),
             };
 
             // Create user and securely hash the password
@@ -39,18 +39,33 @@ namespace OnlineShoppingCentreWebForm.Account
 
             if (result.Succeeded)
             {
-                // Sign in the newly registered user.
-                signInManager.SignIn(
-                    user,
-                    isPersistent: false,
-                    rememberBrowser: false
-                );
+                // Assign the default User role.
+                IdentityResult roleResult = manager.AddToRole(user.Id, "User");
 
-                // Redirect to the requested page or default page.
-                IdentityHelper.RedirectToReturnUrl(
-                    Request.QueryString["ReturnUrl"],
-                    Response
-                );
+                if (roleResult.Succeeded)
+                {
+                    // Sign in the newly registered user.
+                    signInManager.SignIn(
+                        user,
+                        isPersistent: false,
+                        rememberBrowser: false
+                    );
+
+                    // Redirect to the requested page or default page.
+                    IdentityHelper.RedirectToReturnUrl(
+                        Request.QueryString["ReturnUrl"],
+                        Response
+                    );
+                } else
+                {
+                    // Remove the newly created account if role assignment fails.
+                    manager.Delete(user);
+
+                    // Display Identity registration errors.
+                    ErrorMessage.Text = Server.HtmlEncode(
+                        string.Join(" ", result.Errors)
+                    );
+                }
             }
             else
             {
